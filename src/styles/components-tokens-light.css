@@ -1,3 +1,4 @@
+@import url("primitive-colors-light.css");
 :root {
     /* Button */
     --button-primary-bg-default: var(--blue-500);
