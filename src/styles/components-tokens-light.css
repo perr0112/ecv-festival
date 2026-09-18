@@ -1,0 +1,56 @@
+@import url("primitive-colors-light.css");
+:root {
+    /* Button */
+    --button-primary-bg-default: var(--blue-500);
+    --button-primary-bg-hover: var(--blue-600);
+    --button-primary-bg-active: var(--blue-700);
+    --button-primary-text-color: var(--blue-500);
+    
+    --button-secondary-bg-default: var(--blue-500);
+    --button-secondary-bg-hover: var(--blue-500);
+    --button-secondary-bg-active: var(--blue-600);
+    
+    --button-tertiary-bg-default: #000000;
+    --button-tertiary-bg-hover: #000000;
+    --button-tertiary-bg-active: var(--blue-100);
+    
+    --button-danger-bg-default: var(--danger-500);
+    --button-danger-bg-hover: var(--danger-600);
+    --button-danger-bg-active: var(--danger-700);
+    
+    --button-ghost-bg-default: var(--neutral-0);
+    --button-ghost-bg-hover: var(--blue-50);
+    --button-ghost-bg-active: var(--blue-100);
+    
+    --button-neutral-text-color: var(--neutral-0);
+  
+    /* Text & Links */
+    --text-primary-color: var(--blue-500);
+    --text-secondary-color: var(--green-600);
+    --link-text-color: var(--blue-500);
+    --link-border-color: #000000;
+    --link-default-color: var(--neutral-950);
+  
+    /* Navigation & Menus */
+    --menu-text-color: var(--text-primary-color);
+  
+    /* Blocks & Cards */
+    --block-main-bg: var(--green-200);
+    --block-secondary-bg: var(--brown-700);
+    --card-text-color: var(--neutral-950);
+    --card-bg-color: var(--neutral-0);
+    --highlightcard-text-color: var(--neutral-0);
+    --highlightcard-bg-color: var(--brown-700);
+    --img-placeholder: #f7f7f7;
+  
+    /* Event Item */
+    --eventitem-text-color: var(--blue-500);
+    --eventitem-bg-default: var(--neutral-0);
+    --eventitem-bg-hover: var(--blue-50);
+    --eventitem-stroke-focus: var(--blue-200);
+  
+    /* Inputs */
+    --input-label-text-color: var(--text-primary-color);
+    --input-bg-color: #edf4fd;
+    --input-text-color: var(--blue-300);
+  }
