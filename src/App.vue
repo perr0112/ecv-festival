@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import Button from './components/button/Button.vue';
+
+console.log("app mounted")
 </script>
 
 <template>
-  <HelloWorld />
+  <h1>App-Festival</h1>
+  <Button />
 </template>
