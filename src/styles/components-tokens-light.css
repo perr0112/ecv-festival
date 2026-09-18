@@ -1,0 +1,41 @@
+:root{
+
+
+--button-button-primary-bg-default: var(--blue-500-�);
+--button-button-primary-bg-hover: var(--blue-600);
+--button-button-primary-bg-active: var(--blue-700);
+--button-button-secondary-bg-default: var(--blue-500-�);
+--button-button-secondary-bg-hover: var(--blue-500-�);
+--button-button-secondary-bg-active: var(--blue-600);
+--button-button-tertiary-bg-hover: #000000;
+--button-button-tertiary-bg-default: #000000;
+--button-button-tertiary-bg-active: var(--blue-100);
+--text-secondary-color: var(--green-600);
+--button-button-danger-bg-default: var(--danger-500-�);
+--button-button-danger-bg-hover: var(--danger-600);
+--button-button-danger-bg-active: var(--danger-700);
+--button-button-primary-text-color: var(--blue-500-�);
+--link-link-text-color: var(--blue-500-�);
+--block-secondary-bg: var(--brown-700-�);
+--block-main-bg: var(--green-200-�);
+--img-placeholder: #f7f7f7;
+--link-link-border-color: #000000;
+--text-primary-color: var(--blue-500-�);
+--button-button-ghost-bg-active: var(--blue-100);
+--button-button-ghost-bg-hover: var(--blue-50);
+--button-button-ghost-bg-default: var(--neutral-0);
+--menu-menu-text-color: var(--text-primary-color);
+--eventitem-eventitem-text-color: var(--blue-500-�);
+--eventitem-eventitem-bg-hover: var(--blue-50);
+--eventitem-eventitem-stroke-focus: var(--blue-200);
+--eventitem-eventitem-bg-default: var(--neutral-0);
+--input-input-label-text-color: var(--text-primary-color);
+--input-input-bg-color: #edf4fd;
+--input-input-text-color: var(--blue-300);
+--button-button-neutral-text-color: var(--neutral-0);
+--card-text-color: var(--neutral-950);
+--highlightcard-text-color: var(--neutral-0);
+--card-bg-color: var(--neutral-0);
+--highlightcard-bg-color: var(--brown-700-�);
+--link-link-default-color: var(--neutral-950);
+}
