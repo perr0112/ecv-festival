@@ -1,1 +1,5 @@
 @import url("./styles/reset.css");
+@import url("./styles/primitive-colors-light.css");
+@import url("./styles/primitive-radius.css");
+@import url("./styles/primitive-spacing.css");
+@import url("./styles/components-tokens-light.css");

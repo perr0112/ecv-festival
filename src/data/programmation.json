@@ -1,0 +1,113 @@
+{
+  "navigation": {
+    "logoLines": ["FESTIVAL", "DES SCIENCES", "ET DES ARTS"],
+    "partnerLogos": [
+      { "src": "/programmation/images/logo-1.png", "alt": "Logo partenaire 1" },
+      { "src": "/programmation/images/logo-2.png", "alt": "Logo partenaire 2" },
+      { "src": "/programmation/images/logo-3.png", "alt": "Logo partenaire 3" }
+    ]
+  },
+  "hero": {
+    "title": "Programme 2026",
+    "illustration": "/programmation/images/hero-illustration.png",
+    "buttons": [
+      { "label": "Programme complet (PDF)" },
+      { "label": "Kit de médiation (PDF)" }
+    ]
+  },
+  "summaryEvents": [
+    {
+      "id": "mardi-15",
+      "day": "MARDI 15",
+      "month": "SEPTEMBRE",
+      "locations": [
+        "Arles - Hôtel Quiqueran de Beaujeu",
+        "Aix-en-Provence - Faculté de Droit et de Science Politique",
+        "Aubagne - La Satis, école de cinéma d’amU"
+      ]
+    },
+    {
+      "id": "mercredi-16",
+      "day": "MERCREDI 16",
+      "month": "SEPTEMBRE",
+      "locations": ["Aix-en-Provence"]
+    },
+    {
+      "id": "jeudi-17",
+      "day": "JEUDI 17",
+      "month": "SEPTEMBRE",
+      "locations": ["Marseille - Cosquer Méditerranée", "Marseille - Mucem"]
+    },
+    {
+      "id": "vendredi-18",
+      "day": "VENDREDI 18",
+      "month": "SEPTEMBRE",
+      "locations": ["Marseille - Mucem"]
+    }
+  ],
+  "detailsLink": {
+    "line1": "Voir en détails",
+    "line2": "les programmes"
+  },
+  "allEvents": {
+    "title": "Tous nos événements",
+    "filters": [
+      { "label": "Jour du festival", "placeholder": "Choisissez une valeur" },
+      { "label": "Thème abordé", "placeholder": "Choisissez une valeur" }
+    ],
+    "clearFiltersLabel": "Nettoyer tous les filtres",
+    "featuredEvent": {
+      "day": "JEUDI 17",
+      "month": "SEPTEMBRE",
+      "locations": ["Marseille"],
+      "tags": [
+        "TOUT PUBLIC",
+        "ENTÉE LIBRE ET",
+        "GRATUITE",
+        "RÉSERVATION OBLIGATOIRE",
+        "VISITE COSQUER"
+      ],
+      "highlight": {
+        "city": "MARSEILLE",
+        "venue": "COSQUER MÉDITERRANÉE"
+      }
+    },
+    "cards": [
+      {
+        "id": "card-1",
+        "image": "/programmation/images/card-1.png",
+        "title": "Titre",
+        "hour": "Heure",
+        "subtitle": "Sous-titre, détails"
+      },
+      {
+        "id": "card-2",
+        "image": "/programmation/images/card-2.png",
+        "title": "Titre",
+        "hour": "Heure",
+        "subtitle": "Sous-titre, détails"
+      },
+      {
+        "id": "card-3",
+        "image": "/programmation/images/card-3.png",
+        "title": "Titre",
+        "hour": "Heure",
+        "subtitle": "Sous-titre, détails"
+      },
+      {
+        "id": "card-4",
+        "image": "/programmation/images/card-4.png",
+        "title": "Titre",
+        "hour": "Heure",
+        "subtitle": "Sous-titre, détails"
+      },
+      {
+        "id": "card-5",
+        "image": "/programmation/images/card-5.png",
+        "title": "Titre",
+        "hour": "Heure",
+        "subtitle": "Sous-titre, détails"
+      }
+    ]
+  }
+}
