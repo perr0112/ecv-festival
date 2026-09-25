@@ -1,0 +1,19 @@
+.burger-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-800);
+}
+
+.burger-menu__label {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+  font-size: 24px;
+  line-height: normal;
+  color: var(--menu-text-color);
+  white-space: nowrap;
+}
+
+.burger-menu__icon {
+  width: 50px;
+  height: 20px;
+}

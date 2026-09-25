@@ -1,0 +1,17 @@
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.navigation__end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-1000);
+}
+
+.navigation__logos {
+  width: 266px;
+}

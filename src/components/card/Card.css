@@ -1,0 +1,88 @@
+.card {
+  position: relative;
+  width: 412px;
+  height: 412px;
+  overflow: hidden;
+}
+
+.card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__panel {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 256px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-400);
+  padding: var(--spacing-400);
+  background: var(--neutral-0);
+}
+
+.card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-200);
+}
+
+.card__title {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: normal;
+  color: var(--neutral-950);
+}
+
+.card__bookmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--neutral-950);
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.card__bookmark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card__bookmark--active {
+  color: var(--text-primary-color);
+  transform: rotate(45deg);
+}
+
+.card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card__hour {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: normal;
+  color: var(--neutral-950);
+}
+
+.card__subtitle {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: normal;
+  color: var(--neutral-950);
+}
