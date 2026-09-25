@@ -17,6 +17,7 @@ const favoritesStore = useFavoritesStore();
       <Navigation
         :logo-lines="data.navigation.logoLines"
         :partner-logos="data.navigation.partnerLogos"
+        :menu-links="data.navigation.menuLinks"
       />
 
       <section class="programmation__hero">

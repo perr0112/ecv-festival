@@ -1,11 +1,15 @@
 // src/router.ts
 import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from './views/Home.vue'
 import MyProgramView from './views/MyProgram.vue'
 import ProgrammationView from './views/Programmation.vue'
 
-// Si tu as déjà un composant HomeView, importe-le,
-// sinon on peut pointer vers ton composant principal pour tester.
 const routes = [
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView
+  },
   {
     path: '/my-program',
     name: 'my-program',

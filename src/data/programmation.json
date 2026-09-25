@@ -5,6 +5,11 @@
       { "src": "/programmation/images/logo-1.png", "alt": "Logo partenaire 1" },
       { "src": "/programmation/images/logo-2.png", "alt": "Logo partenaire 2" },
       { "src": "/programmation/images/logo-3.png", "alt": "Logo partenaire 3" }
+    ],
+    "menuLinks": [
+      { "label": "Accueil", "to": "/" },
+      { "label": "Programmation", "to": "/programmation" },
+      { "label": "Mon programme", "to": "/my-program" }
     ]
   },
   "hero": {
@@ -62,7 +67,7 @@
       "locations": ["Marseille"],
       "tags": [
         "TOUT PUBLIC",
-        "ENTÉE LIBRE ET",
+        "ENTRÉE LIBRE ET",
         "GRATUITE",
         "RÉSERVATION OBLIGATOIRE",
         "VISITE COSQUER"

@@ -1,4 +1,5 @@
 .navigation {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,4 +15,31 @@
 
 .navigation__logos {
   width: 266px;
+}
+
+.navigation__menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  min-width: 240px;
+  padding: var(--spacing-400);
+  border-radius: var(--radius-200);
+  background: var(--neutral-0);
+  list-style: none;
+}
+
+.navigation__menu-link {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 24px;
+  line-height: normal;
+  color: var(--menu-text-color);
+  text-decoration: none;
+}
+
+.navigation__menu-link:hover {
+  text-decoration: underline;
 }

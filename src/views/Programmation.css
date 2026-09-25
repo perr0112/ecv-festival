@@ -1,5 +1,7 @@
 .programmation {
-  width: 1728px;
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
   background: var(--neutral-0);
 }
 
