@@ -1,1 +1,91 @@
-button {}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-200);
+  padding: var(--spacing-200) 12px;
+  border-radius: var(--radius-100);
+  border: 1px solid transparent;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button--full-width {
+  width: 100%;
+}
+
+.button__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.button--primary {
+  background: var(--button-primary-bg-default);
+  border-color: var(--button-primary-bg-default);
+  color: var(--button-neutral-text-color);
+}
+.button--primary:hover {
+  background: var(--button-primary-bg-hover);
+  border-color: var(--button-primary-bg-hover);
+}
+.button--primary:active {
+  background: var(--button-primary-bg-active);
+  border-color: var(--button-primary-bg-active);
+}
+
+.button--secondary {
+  background: var(--button-secondary-bg-default);
+  border-color: var(--button-secondary-bg-default);
+  color: var(--button-neutral-text-color);
+}
+.button--secondary:hover {
+  background: var(--button-secondary-bg-hover);
+  border-color: var(--button-secondary-bg-hover);
+}
+.button--secondary:active {
+  background: var(--button-secondary-bg-active);
+  border-color: var(--button-secondary-bg-active);
+}
+
+.button--tertiary {
+  background: var(--button-tertiary-bg-default);
+  border-color: var(--button-tertiary-bg-default);
+  color: var(--button-neutral-text-color);
+}
+.button--tertiary:hover {
+  background: var(--button-tertiary-bg-hover);
+  border-color: var(--button-tertiary-bg-hover);
+}
+.button--tertiary:active {
+  background: var(--button-tertiary-bg-active);
+  border-color: var(--button-tertiary-bg-active);
+}
+
+.button--danger {
+  background: var(--button-danger-bg-default);
+  border-color: var(--button-danger-bg-default);
+  color: var(--button-neutral-text-color);
+}
+.button--danger:hover {
+  background: var(--button-danger-bg-hover);
+  border-color: var(--button-danger-bg-hover);
+}
+.button--danger:active {
+  background: var(--button-danger-bg-active);
+  border-color: var(--button-danger-bg-active);
+}
+
+.button--ghost {
+  background: var(--button-ghost-bg-default);
+  color: var(--neutral-950);
+}
+.button--ghost:hover {
+  background: var(--button-ghost-bg-hover);
+}
+.button--ghost:active {
+  background: var(--button-ghost-bg-active);
+}

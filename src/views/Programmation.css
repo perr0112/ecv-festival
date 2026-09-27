@@ -1,0 +1,114 @@
+.programmation {
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  background: var(--neutral-0);
+}
+
+.programmation__top {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 16px;
+  background: var(--block-main-bg);
+}
+
+.programmation__hero {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.programmation__hero-title {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: normal;
+  color: var(--text-primary-color);
+}
+
+.programmation__hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  width: 412px;
+}
+
+.programmation__hero-illustration {
+  width: 412px;
+  height: 245px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.programmation__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.programmation__details-link {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-decoration: none;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 24px;
+  line-height: normal;
+  color: var(--text-primary-color);
+}
+
+.programmation__details-link-line {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.programmation__all-events {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 16px;
+}
+
+.programmation__section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.programmation__section-title {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: normal;
+  color: var(--text-primary-color);
+}
+
+.programmation__favorites-count {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: normal;
+  color: var(--text-primary-color);
+}
+
+.programmation__filters {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-200);
+}
+
+.programmation__featured {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.programmation__cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
