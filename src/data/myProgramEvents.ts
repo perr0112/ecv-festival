@@ -30,5 +30,4 @@ export const events: myProgramEvent[] = [
     place: "20 rue du Vieu Port",
     city: "Marseille",
   },
-    
 ]

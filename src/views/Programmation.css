@@ -14,9 +14,19 @@
 }
 
 .programmation__hero {
+  position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: space-between;
   gap: 32px;
+  padding-top: 6rem;
+  padding-bottom: 24rem;
+}
+
+#floating-illustration {
+  position: absolute;
+  width: max-content;
+  bottom: 0;
 }
 
 .programmation__hero-title {

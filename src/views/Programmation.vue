@@ -36,6 +36,7 @@ const favoritesStore = useFavoritesStore();
           :src="data.hero.illustration"
           alt=""
           class="programmation__hero-illustration"
+          id="floating-illustration"
         />
       </section>
 
@@ -98,6 +99,34 @@ const favoritesStore = useFavoritesStore();
       <div class="programmation__cards">
         <Card
           v-for="card in data.allEvents.cards"
+          :key="card.id"
+          :id="card.id"
+          :image="card.image"
+          :title="card.title"
+          :hour="card.hour"
+          :subtitle="card.subtitle"
+        />
+      </div>
+    </section>
+
+    <section class="programmation__all-events">
+      <div class="programmation__featured">
+        <EventItem
+          day="VENDREDI 18"
+          :month="data.allEvents.featuredEvent.month"
+          :locations="['Marseille', 'Mucem']"
+          :tags="['Entrée payante sous conditions']"
+          :rounded-bottom="false"
+        />
+        <EventLocationHighlight
+          city="Marseille"
+          venue="Mucem"
+        />
+      </div>
+
+      <div class="programmation__cards">
+        <Card
+          v-for="card in data.allEvents.cards.slice(0, 2)"
           :key="card.id"
           :id="card.id"
           :image="card.image"
