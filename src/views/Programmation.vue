@@ -5,10 +5,22 @@ import EventItem from "../components/eventItem/EventItem.vue";
 import EventLocationHighlight from "../components/eventLocationHighlight/EventLocationHighlight.vue";
 import Filter from "../components/filter/Filter.vue";
 import Card from "../components/card/Card.vue";
+
 import data from "../data/programmation.json";
+
 import { useFavoritesStore } from "../stores/favorites";
+import { supabase } from '../../utils/supabase';
+import { onMounted } from "vue";
 
 const favoritesStore = useFavoritesStore();
+
+async function test() {
+  const res = await supabase.from('events').select()
+  console.log(res)
+}
+
+console.log("mounted")
+onMounted(() => test())
 </script>
 
 <template>
