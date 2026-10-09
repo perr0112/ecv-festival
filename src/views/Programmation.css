@@ -1,22 +1,24 @@
-.programmation {
-  width: 100%;
-  max-width: 1728px;
-  margin: 0 auto;
-  background: var(--neutral-0);
-}
-
 .programmation__top {
   display: flex;
   flex-direction: column;
   gap: 48px;
-  padding: 16px;
-  background: var(--block-main-bg);
+  padding-bottom: 2rem;
 }
 
 .programmation__hero {
+  position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: space-between;
   gap: 32px;
+  padding-top: 6rem;
+  padding-bottom: 24rem;
+}
+
+#floating-illustration {
+  position: absolute;
+  width: max-content;
+  bottom: 0;
 }
 
 .programmation__hero-title {
@@ -69,7 +71,7 @@
   display: flex;
   flex-direction: column;
   gap: 36px;
-  padding: 16px;
+  padding-top: 4rem;
 }
 
 .programmation__section-header {

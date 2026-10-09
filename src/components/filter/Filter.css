@@ -9,7 +9,7 @@
 .filter__label {
   font-family: "Helvetica Neue", Arial, sans-serif;
   font-weight: 400;
-  font-size: 12px;
+  font-size: 18px;
   line-height: normal;
   color: var(--text-primary-color);
   white-space: nowrap;
@@ -19,7 +19,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 304px;
+  min-width: 300px;
   padding: var(--spacing-200) 12px;
   border-radius: var(--radius-100);
   background: var(--input-bg-color);
@@ -28,7 +28,7 @@
 .filter__placeholder {
   font-family: "Helvetica Neue", Arial, sans-serif;
   font-weight: 400;
-  font-size: 14px;
+  font-size: 18px;
   line-height: normal;
   color: var(--input-text-color);
   white-space: nowrap;
