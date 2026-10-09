@@ -1,0 +1,14 @@
+.app-container {
+    position: relative;
+    width: 100%;
+    /* max-width: 1728px; */
+    margin: 0 auto;
+}
+
+.container {
+    padding-inline: 2rem;
+}
+
+.container.bg-primary {
+    background: var(--block-main-bg);
+}
