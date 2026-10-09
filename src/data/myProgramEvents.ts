@@ -16,5 +16,6 @@ export interface myProgramEvent {
   conditions: string;
   isHiglighted: boolean;
   category_id: number;
+  city: string;
 }
 

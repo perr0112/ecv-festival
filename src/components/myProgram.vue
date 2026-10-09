@@ -17,7 +17,7 @@ onMounted(async () => {
 <template>
   <div class="chose">
     <div class="truc">{{event.date}}</div>
-    <div class="truc">{{event.place}}, {{event.adresse}}</div>
+    <div class="truc">{{event.place}}, {{event.adresse}} {{event.city}}</div>
     <div class="truc" style="border-right: 1px solid var(--eventItem-text-color, #1E80F1);">{{event.conditions}}
       <div class="close">
       <svg xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 53 53" fill="none">
