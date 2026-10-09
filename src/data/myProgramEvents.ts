@@ -2,33 +2,20 @@
 
 export interface myProgramEvent {
   id: string;
-  day: string;
-  month: string;
+  created_at: number;
+  date: string;
+  duration: string;  
   place: string;
+  adresse: string;
+  title: string;
+  subtitle: string;
+  price: number;
+  description: string;
+  maxParticipants: number;
+  image_url: string;
+  conditions: string;
+  isHiglighted: boolean;
+  category_id: number;
   city: string;
 }
 
-export const events: myProgramEvent[] = [
-  {
-    id: "evenement-a",
-    day: "1",
-    month: "février",
-    place: "1 rue du Vieu Port",
-    city: "Marseille",
-  },
-  {
-    id: "evenement-b",
-    day: "2",
-    month: "février",
-    place: "4 rue du Vieu Port",
-    city: "Marseille",
-  },
-  {
-    id: "evenement-c",
-    day: "1",
-    month: "3 février",
-    place: "20 rue du Vieu Port",
-    city: "Marseille",
-  },
-    
-]

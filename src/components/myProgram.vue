@@ -1,18 +1,24 @@
 <script setup lang="ts">
+import {ref, onMounted} from 'vue';
 import type {myProgramEvent} from '../data/myProgramEvents';
+import { getEvents } from '../../utils/handlers/events';
+
 defineProps<{
     event: myProgramEvent;
 }>()
+
+const events = ref({});
+
+onMounted(async () => {
+  events.value = await getEvents();
+})
 </script>
 
 <template>
   <div class="chose">
-    <div class="truc">{{event.day}}
-        {{event.month}}</div>
-    <div class="truc">{{event.place}},
-        {{event.city}}</div>
-    <div class="truc" style="border-right: 1px solid var(--eventItem-text-color, #1E80F1);">TOUT PUBLIC
-      SOUS CONDITIONS
+    <div class="truc">{{event.date}}</div>
+    <div class="truc">{{event.place}}, {{event.adresse}} {{event.city}}</div>
+    <div class="truc" style="border-right: 1px solid var(--eventItem-text-color, #1E80F1);">{{event.conditions}}
       <div class="close">
       <svg xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 53 53" fill="none">
         <rect width="53" height="53" rx="26.5" fill="black"/>
