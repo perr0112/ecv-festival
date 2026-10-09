@@ -5,9 +5,9 @@
 import MyProgramEvent from '../components/myProgram.vue'
 import { getEvents } from '../../utils/handlers/events.ts'
 import { onMounted, ref } from 'vue';
-import type { myProgramEvent } from '../data/myProgramEvents.ts';
+import type { Event } from '../types/Event.ts';
 
-const events = ref<myProgramEvent[]>([]);
+const events = ref<Event[]>([]);
 
 onMounted(async () => {
   events.value = await getEvents()

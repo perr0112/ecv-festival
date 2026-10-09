@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useFavoritesStore } from "../../stores/favorites";
-
 const props = defineProps<{
   id: string;
   image: string;
@@ -8,28 +6,16 @@ const props = defineProps<{
   hour: string;
   subtitle: string;
 }>();
-
-const favoritesStore = useFavoritesStore();
 </script>
 
 <template>
   <div class="card">
     <img :src="image" alt="" class="card__image" />
+
     <div class="card__panel">
       <div class="card__row">
         <p class="card__title">{{ title }}</p>
-        <button
-          type="button"
-          class="card__bookmark"
-          :class="{ 'card__bookmark--active': favoritesStore.isFavorite(id) }"
-          :aria-pressed="favoritesStore.isFavorite(id)"
-          :aria-label="
-            favoritesStore.isFavorite(id)
-              ? 'Retirer des favoris'
-              : 'Ajouter aux favoris'
-          "
-          @click="favoritesStore.toggleFavorite(props.id)"
-        >
+        <span class="card__bookmark">
           <svg viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               fill-rule="evenodd"
@@ -38,14 +24,16 @@ const favoritesStore = useFavoritesStore();
               fill="currentColor"
             />
           </svg>
-        </button>
+        </span>
       </div>
+
       <div class="card__details">
         <p class="card__hour">{{ hour }}</p>
         <p class="card__subtitle">{{ subtitle }}</p>
       </div>
     </div>
-  </div>
+
+</div>
 </template>
 
 <style lang="css" scoped>

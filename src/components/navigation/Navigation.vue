@@ -17,6 +17,7 @@ const isMenuOpen = ref(false);
 <template>
   <nav class="navigation" aria-label="Navigation principale">
     <Logo :lines="logoLines" />
+
     <div class="navigation__end">
       <Logos class="navigation__logos" :images="partnerLogos" />
       <BurgerMenu

@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import Navigation from './components/navigation/Navigation.vue';
+import data from "./data/programmation.json";
+</script>
+
 <template>
-  <RouterView />
+  <div class="app-container">
+
+    <!-- Main navigation component -->
+    <Navigation
+      :logo-lines="data.navigation.logoLines"
+      :partner-logos="data.navigation.partnerLogos"
+      :menu-links="data.navigation.menuLinks"
+    />
+    <!-- ------------------------- -->
+
+    <!-- Our router -->
+    <RouterView />
+    <!-- ---------- -->
+
+</div>
 </template>

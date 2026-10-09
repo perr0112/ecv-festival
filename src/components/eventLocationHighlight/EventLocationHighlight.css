@@ -1,21 +1,20 @@
 .event-location-highlight {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  gap: var(--spacing-200);
   width: 100%;
-  padding: var(--spacing-800);
   border-radius: 0 0 var(--radius-200) var(--radius-200);
   background: var(--block-main-bg);
   font-family: "Helvetica Neue", Arial, sans-serif;
   color: var(--text-primary-color);
-  text-align: center;
+  text-align: left;
+
+  padding: 2rem;
 }
 
 .event-location-highlight__city {
   font-weight: 700;
-  font-size: 36px;
+  font-size: 32px;
   line-height: normal;
 }
 
@@ -24,7 +23,7 @@
   align-items: center;
   gap: var(--spacing-200);
   font-weight: 400;
-  font-size: 36px;
+  font-size: 28px;
   line-height: normal;
 }
 

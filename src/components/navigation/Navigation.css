@@ -1,9 +1,14 @@
 .navigation {
-  position: relative;
+  position: sticky;
+  top: 0;
+  width: 100%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
+  padding-inline: 2rem;
+  z-index: 99;
+  background-color: var(--neutral-0);
 }
 
 .navigation__end {

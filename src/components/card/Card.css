@@ -1,8 +1,17 @@
 .card {
   position: relative;
-  width: 412px;
-  height: 412px;
+  min-width: 400px;
+  min-height: 400px;
   overflow: hidden;
+
+  flex: 1;
+
+  transition: .3s ease-in-out;
+  will-change: transform;
+}
+
+.card:hover {
+  transform: translateY(-4px);
 }
 
 .card__image {
@@ -23,6 +32,32 @@
   gap: var(--spacing-400);
   padding: var(--spacing-400);
   background: var(--neutral-0);
+}
+
+.card__panel:hover {
+  cursor: pointer;
+}
+
+.card__panel:hover:before {
+  transform: scaleX(100%);
+  /* width: 100%; */
+}
+
+.card__panel:before {
+  content: "";
+  width: 100%;
+  /* width: 0%; */
+  height: 4px;
+  transform: scaleX(0%);
+
+  position: absolute;
+  transform-origin: left;
+  left: 0;
+  bottom: 0;
+  background-color: var(--text-primary-color);
+
+  transition: .15s ease-in-out;
+  will-change: transform;
 }
 
 .card__row {
@@ -51,8 +86,6 @@
   border: none;
   background: none;
   color: var(--neutral-950);
-  cursor: pointer;
-  transition: transform 0.15s ease, color 0.15s ease;
 }
 
 .card__bookmark svg {

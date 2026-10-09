@@ -1,5 +1,7 @@
 <script setup lang="ts">
-withDefaults(
+import { onMounted, ref } from 'vue';
+
+const props = withDefaults(
   defineProps<{
     day: string;
     month: string;
@@ -11,6 +13,30 @@ withDefaults(
     roundedBottom: true,
   },
 );
+
+const tags = ref<Array<TYPE_TAG> | null>(null);
+
+type TYPE_TAG = {
+  tag: string;
+  index: number;
+}
+
+onMounted(() => {
+  let res: Array<TYPE_TAG> = []
+
+  props.tags?.forEach((tag, index) => {
+    console.log(tag, index)
+
+    res.push(
+      {
+        tag,
+        index,
+      }
+    )
+  })
+
+  tags.value = res
+})
 </script>
 
 <template>
@@ -26,7 +52,9 @@ withDefaults(
       <p v-for="location in locations" :key="location">{{ location }}</p>
     </div>
     <div v-if="tags?.length" class="event-item__col event-item__col--tags">
-      <p v-for="tag in tags" :key="tag">{{ tag }}</p>
+      <p v-for="tag in tags" :key="tag.index">
+        {{ tag.tag }} {{ tag.index === tags.length - 1 ? null : " -&nbsp;" }}
+      </p>
     </div>
   </div>
 </template>

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import {ref, onMounted} from 'vue';
-import type {myProgramEvent} from '../data/myProgramEvents';
+import type {Event} from '../types/Event';
 import { getEvents } from '../../utils/handlers/events';
 
 defineProps<{
-    event: myProgramEvent;
+    event: Event;
 }>()
 
 const events = ref({});
