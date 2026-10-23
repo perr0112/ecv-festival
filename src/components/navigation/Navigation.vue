@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
+
+import { useAuth } from "../../composables/auth.ts"
+
+import BurgerMenu from "../burgerMenu/BurgerMenu.vue";
+import Button from "../button/Button.vue";
 import Logo from "../logo/Logo.vue";
 import Logos from "../logos/Logos.vue";
-import BurgerMenu from "../burgerMenu/BurgerMenu.vue";
 
 defineProps<{
   logoLines: string[];
@@ -12,6 +16,8 @@ defineProps<{
 
 const menuId = "navigation-menu";
 const isMenuOpen = ref(false);
+
+const { loading, isAuthenticated, logout } = useAuth()
 </script>
 
 <template>
@@ -36,6 +42,16 @@ const isMenuOpen = ref(false);
           {{ link.label }}
         </RouterLink>
       </li>
+
+      <Button
+        v-if="!isAuthenticated"
+        type="link"
+        variant="primary"
+        href="/login"
+        id="btn-login"
+      >
+        Se connecter
+      </Button>
     </ul>
   </nav>
 </template>

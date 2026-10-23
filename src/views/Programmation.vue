@@ -1,22 +1,31 @@
 <script setup lang="ts">
+import { onMounted } from "vue";
+
 import Button from "../components/button/Button.vue";
 import EventItem from "../components/eventItem/EventItem.vue";
 import EventLocationHighlight from "../components/eventLocationHighlight/EventLocationHighlight.vue";
 import Filter from "../components/filter/Filter.vue";
 import Card from "../components/card/Card.vue";
 
-import data from "../data/programmation.json";
+import data from "../data/programmation.json"; // à remplacer par l'appel Supabase
 
-import { supabase } from '../../utils/supabase';
-import { onMounted } from "vue";
+import { supabase } from '../../utils';
+import { useAuth } from "../composables/auth.ts";
 
 async function test() {
   const res = await supabase.from('events').select()
   console.log(res)
 }
 
+const { user, loading, isAuthenticated, login, logout } = useAuth()
+
 console.log("mounted")
-onMounted(() => test())
+onMounted(() => {
+  test()
+  console.log("useAuth() result----------------------------------------------------")
+  console.log(user, loading, isAuthenticated, login, logout)
+  console.log("useAuth() result----------------------------------------------------")
+})
 </script>
 
 <template>
@@ -24,7 +33,7 @@ onMounted(() => test())
     <div class="programmation__top container bg-primary">
 
       <section class="programmation__hero">
-        <h1 class="programmation__hero-title">{{ data.hero.title }}</h1>
+        <h1 class="title hero-title">{{ data.hero.title }}</h1>
         <div class="programmation__hero-actions">
           <Button
             v-for="button in data.hero.buttons"
@@ -74,6 +83,7 @@ onMounted(() => test())
           :label="filter.label"
           :placeholder="filter.placeholder"
         />
+
         <Button variant="danger">
           {{ data.allEvents.clearFiltersLabel }}
           <template #icon>
