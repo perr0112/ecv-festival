@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import type {Event} from '../types/Event';
 
-defineProps<{
+const props = defineProps<{
     event: Event;
 }>()
 
@@ -14,13 +15,26 @@ function handleDelete(id: number) {
   emit('delete', id)
 }
 
+const formattedDate = computed(() => {
+  if (!props.event.date) return ''
+  
+  const dateObj = new Date(props.event.date)
+  
+  return dateObj.toLocaleDateString('fr-FR', {
+    weekday: 'long',  
+    day: 'numeric',  
+    month: 'long',   
+    year: 'numeric'  
+  })
+})
+
 </script>
 
 <template>
-  <div class="chose">
-    <div class="truc">{{event.date}}</div>
-    <div class="truc">{{event.place}}, {{event.address}} {{event.city}}</div>
-    <div class="truc" style="border-right: 1px solid var(--eventItem-text-color, #1E80F1);">{{event.conditions}}
+  <div class="event-item-my-program">
+    <div class="event-item-my-program-part date">{{formattedDate}}</div>
+    <div class="event-item-my-program-part">{{event.place}}, {{event.address}} {{event.city}}</div>
+    <div class="event-item-my-program-part" style="border-right: 1px solid var(--eventItem-text-color, #1E80F1);">{{event.conditions}}
       <div @click="handleDelete(event.id)" class="close">
         <svg xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 53 53" fill="none">
           <rect width="53" height="53" rx="26.5" fill="black"/>
@@ -35,30 +49,41 @@ function handleDelete(id: number) {
 
 <style>
 @import url("../styles/components-tokens-light.css");
-.chose {
-  display: flex;
+.event-item-my-program {
   align-self: stretch;border-radius: var(--Radius-200, 8px) 0 0 var(--Radius-200, 8px);
   border-right: 1px solid var(--eventItem-text-color, #1E80F1);
+  background: var(--EventItem-eventItem-bg-default, #FFF);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100vw; 
+  margin-bottom: 16px;
 }
 
-.truc {
+.event-item-my-program:hover {
+  background: var(--eventitem-bg-hover);
+}
+
+.event-item-my-program-part.date {
+  font-weight: 700;
+}
+
+.event-item-my-program-part {
   display: flex;
-width: auto;
-padding: 64px;
-justify-content: center;
-align-items: center;
-gap: 10px;
-border-top: 1px solid var(--eventItem-text-color, #1E80F1);
-border-bottom: 1px solid var(--eventItem-text-color, #1E80F1);
-border-left: 1px solid var(--eventItem-text-color, #1E80F1);
-color: var(--eventItem-text-color, #1E80F1);
-text-align: center;
-/* Body large bold */
-font-family: "Helvetica Neue";
-font-size: 36px;
-font-style: normal;
-font-weight: 700;
-line-height: normal;
+  width: auto;
+  padding: 64px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--eventItem-text-color, #1E80F1);
+  border-bottom: 1px solid var(--eventItem-text-color, #1E80F1);
+  border-left: 1px solid var(--eventItem-text-color, #1E80F1);
+  color: var(--eventItem-text-color, #1E80F1);
+  text-align: center;
+  /* Body large bold */
+  font-family: "Helvetica Neue";
+  font-size: 26px;
+  font-style: normal;
+  line-height: normal;
 }
 
 .close {
