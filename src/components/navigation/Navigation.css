@@ -19,7 +19,7 @@
 }
 
 .navigation__logos {
-  width: 266px;
+  width: 200px;
 }
 
 .navigation__menu {
@@ -39,7 +39,7 @@
 
 .navigation__menu-link {
   font-family: "Helvetica Neue", Arial, sans-serif;
-  font-size: 24px;
+  font-size: 16px;
   line-height: normal;
   color: var(--menu-text-color);
   text-decoration: none;
@@ -47,4 +47,8 @@
 
 .navigation__menu-link:hover {
   text-decoration: underline;
+}
+
+a#btn-login {
+    margin-top: var(--spacing-400);
 }

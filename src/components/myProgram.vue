@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {ref, onMounted} from 'vue';
-import type {Event} from '../types/Event';
+import type { Event } from '../types';
 import { getEvents } from '../../utils/handlers/events';
 
 defineProps<{

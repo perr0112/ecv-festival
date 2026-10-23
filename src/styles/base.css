@@ -6,9 +6,24 @@
 }
 
 .container {
-    padding-inline: 2rem;
+    padding: 2rem;
 }
 
 .container.bg-primary {
     background: var(--block-main-bg);
+}
+
+.title {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  line-height: normal;
+  color: var(--text-primary-color);  
+}
+
+.hero-title {
+  font-size: 48px;
+}
+
+.low-title {
+  font-size: 24px;
 }

@@ -10,10 +10,6 @@
   will-change: transform;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-}
-
 .card__image {
   position: absolute;
   inset: 0;
@@ -34,30 +30,36 @@
   background: var(--neutral-0);
 }
 
-.card__panel:hover {
-  cursor: pointer;
-}
+@media screen and (min-width: 750px) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
 
-.card__panel:hover:before {
-  transform: scaleX(100%);
-  /* width: 100%; */
-}
+  .card__panel:hover {
+    cursor: pointer;
+  }
 
-.card__panel:before {
-  content: "";
-  width: 100%;
-  /* width: 0%; */
-  height: 4px;
-  transform: scaleX(0%);
+  .card__panel:hover:before {
+    transform: scaleX(100%);
+    /* width: 100%; */
+  }
 
-  position: absolute;
-  transform-origin: left;
-  left: 0;
-  bottom: 0;
-  background-color: var(--text-primary-color);
+  .card__panel:before {
+    content: "";
+    width: 100%;
+    /* width: 0%; */
+    height: 4px;
+    transform: scaleX(0%);
 
-  transition: .15s ease-in-out;
-  will-change: transform;
+    position: absolute;
+    transform-origin: left;
+    left: 0;
+    bottom: 0;
+    background-color: var(--text-primary-color);
+
+    transition: .15s ease-in-out;
+    will-change: transform;
+  }
 }
 
 .card__row {
