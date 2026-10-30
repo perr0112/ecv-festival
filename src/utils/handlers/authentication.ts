@@ -1,6 +1,6 @@
 import { supabase } from "../supabase";
 
-import type { User } from "../../src/types/User"
+import type { User } from "../../types/User"
 
 export const fetchProfile = async (id: string): Promise<User | null> => {
   const { data, error } = await supabase
