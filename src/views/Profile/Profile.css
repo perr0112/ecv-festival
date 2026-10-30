@@ -1,0 +1,13 @@
+.profile-avatar {
+    position: relative;
+    width: 40px;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}

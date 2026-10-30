@@ -1,24 +1,18 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-import { useAuth } from '../composables/auth';
+import { useAuth } from '../../composables/auth';
 
-import Input from '../components/Input/Input.vue';
-import Button from '../components/button/Button.vue';
+import Input from '../../components/Input/Input.vue';
+import Button from '../../components/button/Button.vue';
 
 const emailRef = ref<string>("")
 const passwordRef = ref<string>("")
 
-const { user, profile, loading, isAuthenticated, login, logout } = useAuth()
+const { isLoading, login } = useAuth()
 
-const handleLogin = () => {
-    // login(emailRef.value, passwordRef.value)
-  login("john.doe@gmail.com", "test123")
-
-  console.log("user------------", user)
-  console.log("profile------------", profile)
-  console.log("loading------------", loading)
-  console.log("isAuthenticated------------", isAuthenticated)
+const handleLogin = async () => {
+  await login("john.doe@gmail.com", "test123")
 }
 </script>
 
@@ -41,7 +35,7 @@ const handleLogin = () => {
                 variant="primary"
                 @click="handleLogin"
             >
-                Se connecter
+                {{ isLoading ? "Chargement" : "Se connecter" }}
             </Button>
         </div>
     </div>
