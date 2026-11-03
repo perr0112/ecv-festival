@@ -3,7 +3,7 @@
  * events data
  */
 
-import type { Event, EventsScopedByDate } from '../../types';
+import type { Event, MyEventPreview, HighligtedEventPreview, EventsScopedByDate } from '../../types';
 
 import { supabase } from '../supabase';
 
@@ -65,7 +65,7 @@ export async function getReservationIds() {
   return data
 }
 
-export async function getEventsOfMyReservation(): Promise<Event[]> {
+export async function getEventsOfMyReservation(): Promise<MyEventPreview[]> {
   const reservationIds = await getReservationIds()
 
   if (!reservationIds || reservationIds.length === 0) {
@@ -76,7 +76,7 @@ export async function getEventsOfMyReservation(): Promise<Event[]> {
 
   const { data, error } = await supabase
     .from('events')
-    .select('*')
+    .select('id, date, place, adresse, city, conditions')
     .in('id', eventIds)
 
   if (error) {
@@ -85,6 +85,22 @@ export async function getEventsOfMyReservation(): Promise<Event[]> {
   }
 
   return data
+}
+
+export async function getHighlightedEvents(): Promise<HighligtedEventPreview[]> {
+    
+  const { data, error } = await supabase
+  .from('events')
+  .select('id, image_url, title, subtitle, date')
+  .eq('isHighlighted', 'TRUE')
+
+  if (error) {
+      console.error('Erreur lors de la récupération des événements" :', error.message)
+      throw error
+  }
+
+  return data;
+
 }
 
 export async function deleteReservation(reservationId: number) {

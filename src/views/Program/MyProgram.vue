@@ -36,7 +36,6 @@ async function removeReservation(idToDelete: number) {
 <style>
 h2.main {
   color: var(--text-primary-color, #1E80F1);
-  /* H2 */
   font-family: "Helvetica Neue";
   font-size: 48px;
   font-style: normal;
