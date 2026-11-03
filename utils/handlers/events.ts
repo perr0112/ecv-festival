@@ -64,6 +64,26 @@ export async function getEventsOfMyReservation() {
 
 }
 
+export async function getHighlightedEvents() {
+    
+    const { data, error } = await supabase
+    .from('events')
+    .select('*')
+    .eq('isHighlighted', 'TRUE')
+
+    console.log("GATE 2: data = " + data)
+
+    if (error) {
+        console.error('Erreur lors de la récupération des événements" :', error.message)
+        throw error
+    }
+
+    console.log('3. Événements finaux renvoyés :', data)
+
+    return data;
+
+}
+
 export async function deleteReservation(reservationId: number) {
     const { error } = await supabase
     .from('reservations')
