@@ -1,13 +1,21 @@
 import { defineStore } from "pinia";
 
+import type { User } from "../types/"
+
 export const useAuthStore = defineStore("user", {
   state: () => ({
-    // define data
+    user: null as User | null,
   }),
   getters: {
-    // define getters
+    getUser: (state) => state.user,
+    isAuthenticated: (state) => !!state.user?.id,
   },
   actions: {
-    // define actions
+    storeUser(user: User | null) {
+      this.user = user
+    },
+    cleanData() {
+      this.user = null
+    },
   },
 });

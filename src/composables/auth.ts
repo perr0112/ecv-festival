@@ -1,14 +1,15 @@
 import { computed, ref } from "vue";
-import type { AuthUser } from "@supabase/supabase-js";
+import type { AuthChangeEvent, AuthUser, Session } from "@supabase/supabase-js";
 
 import type { AuthComposable, User } from "../types";
 
-import { fetchProfile, supabase } from "../../utils";
+import { fetchProfile, supabase } from "../utils";
+import { useAuthStore } from "../stores/auth";
 
 const user = ref<AuthUser | null>(null);
 const profile = ref<User | null>(null);
 
-const loading = ref(true);
+const loading = ref(false);
 let alreadyInit = false;
 
 const initUser = () => {
@@ -16,33 +17,27 @@ const initUser = () => {
   if (alreadyInit) return;
   alreadyInit = true;
 
-  // supabase.auth.getSession().then((res) => {
-  //   // data.session.user
-  //   if (res && res.data.session) {
-  //     const { user: userData } = res.data.session;
-  //     user.value = userData
-  //   }
-  // });
-
   // https://supabase.com/docs/reference/javascript/auth-onauthstatechange
   supabase.auth.onAuthStateChange(async (event, session) => {
-    console.log("event emitted", event)
+    console.log("event emitted", event);
 
-    const currentUser: AuthUser | null = session?.user ?? null
+    const currentUser: AuthUser | null = session?.user ?? null;
 
     if (currentUser) {
-      user.value = currentUser
+      user.value = currentUser;
+
+      console.log("inside initUser", profile.value, currentUser);
 
       if (profile.value?.id !== currentUser.id) {
-        const userProfile = await fetchProfile(currentUser.id)
-        profile.value = userProfile
-      } else {
-        profile.value = null
+        const userProfile = await fetchProfile(currentUser.id);
+        profile.value = userProfile;
+
+        useAuthStore().storeUser(profile.value);
       }
 
-      loading.value = false
+      loading.value = false;
     }
-  })
+  });
 };
 
 export function useAuth(): AuthComposable {
@@ -50,15 +45,41 @@ export function useAuth(): AuthComposable {
 
   const isAuthenticated = computed(() => !!user.value);
 
-  const login = (email: string, pwd: string) =>
-    supabase.auth.signInWithPassword({ email, password: pwd });
+  // const login = async (email: string, pwd: string) => {
+  //   loading.value = true
+  //   await supabase.auth.signInWithPassword({ email, password: pwd })
+  //   loading.value = false
+  // }
+
+  const login = async (email: string, pwd: string) => {
+    loading.value = true;
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password: pwd,
+      });
+
+      if (error) {
+        return { success: false as const, error: error.message };
+      }
+
+      return { success: true as const, user: data.user };
+    } catch (e) {
+      return {
+        success: false as const,
+        error: e,
+      };
+    } finally {
+      loading.value = false;
+    }
+  };
 
   const logout = () => supabase.auth.signOut();
 
   return {
     user,
     profile,
-    loading,
+    isLoading: loading,
     isAuthenticated,
     login,
     logout,
