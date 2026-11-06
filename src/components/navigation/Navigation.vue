@@ -17,7 +17,12 @@ defineProps<{
 const menuId = "navigation-menu";
 const isMenuOpen = ref(false);
 
-const { loading, isAuthenticated, logout } = useAuth()
+const { isAuthenticated, logout } = useAuth()
+
+const handleLogout = () => {
+  logout();
+  location.reload();
+}
 </script>
 
 <template>
@@ -43,15 +48,37 @@ const { loading, isAuthenticated, logout } = useAuth()
         </RouterLink>
       </li>
 
-      <Button
-        v-if="!isAuthenticated"
-        type="link"
-        variant="primary"
-        href="/login"
-        id="btn-login"
-      >
-        Se connecter
-      </Button>
+      <div class="bottom-content">
+          <Button
+            v-if="!isAuthenticated"
+            type="link"
+            variant="primary"
+            href="/login"
+            id="btn-login"
+          >
+            Se connecter
+          </Button>
+
+          <div v-else>
+              <Button
+                type="link"
+                variant="secondary"
+                href="/profile"
+                id="btn-profile"
+              >
+                Mon profil
+              </Button>
+
+              <Button
+                variant="primary"
+                id="btn-logout"
+                @click="handleLogout()"
+              >
+                Se déconnecter
+              </Button>
+          </div>
+      </div>
+
     </ul>
   </nav>
 </template>

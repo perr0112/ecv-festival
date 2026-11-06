@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref, onMounted} from 'vue';
 import type { Event } from '../types';
-import { getEvents } from '../../utils/handlers/events';
+import { getEvents } from '../utils/handlers/events';
 
 defineProps<{
     event: Event;
@@ -26,9 +26,9 @@ onMounted(async () => {
       </svg>
     </div>
     </div>
-    
+
   </div>
-  
+
 </template>
 
 <style>

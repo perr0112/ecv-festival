@@ -42,13 +42,13 @@ a.button {
 }
 
 .button--secondary {
-  background: var(--button-secondary-bg-default);
+  background-color: var(--neutral-0);
   border-color: var(--button-secondary-bg-default);
-  color: var(--button-neutral-text-color);
+  color: var(--text-primary-color);
 }
 .button--secondary:hover {
   background: var(--button-secondary-bg-hover);
-  border-color: var(--button-secondary-bg-hover);
+  color: var(--neutral-0);
 }
 .button--secondary:active {
   background: var(--button-secondary-bg-active);

@@ -49,6 +49,14 @@
   text-decoration: underline;
 }
 
-a#btn-login {
+.bottom-content {
+    display: flex;
+    flex-direction: column;
     margin-top: var(--spacing-400);
+}
+
+.bottom-content div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-200);
 }
