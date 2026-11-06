@@ -4,6 +4,8 @@ import { getEventsOfMyReservation, deleteReservation } from '../../utils/handler
 import { onMounted, ref } from 'vue';
 import type { Event } from '../../types/Event.ts';
 
+import data from "../data/my-programmation.json";
+
 const events = ref<Event[]>([]);
 
 onMounted(async () => {
@@ -22,6 +24,48 @@ async function removeReservation(idToDelete: number) {
   <header>
   </header>
   <main >
+    <div class="programmation">
+      <div class="programmation__top container bg-primary">
+
+        <section class="programmation__hero">
+          <h1 class="programmation__hero-title">{{ data.hero.title }}</h1>
+          <div class="programmation__hero-actions">
+            <Button
+              v-for="button in data.hero.buttons"
+              :key="button.label"
+              variant="primary"
+              full-width
+            >
+              {{ button.label }}
+            </Button>
+          </div>
+          <img
+            :src="data.hero.illustration"
+            alt=""
+            class="programmation__hero-illustration"
+            id="floating-illustration"
+          />
+        </section>
+
+        <section class="programmation__summary">
+          <EventItem
+            v-for="event in events"
+            :key="event.id"
+            :day="event.date.slice(8, 10)"
+            :month="new Date(event.date).toLocaleDateString('fr-FR', { month: 'long' })"
+            :locations="`${event.place}, ${event.address}`"
+          />
+        </section>
+
+        <a href="#" class="programmation__details-link">
+          <span>{{ data.detailsLink.line1 }}</span>
+          <span class="programmation__details-link-line">
+            {{ data.detailsLink.line2 }}
+            <img src="/programmation/icons/arrow-icon.svg" alt="" />
+          </span>
+        </a>
+      </div>
+    </div>
     <h2 class="main">Mon programme</h2>
     <div v-if="events.length">
       <MyProgramEvent v-for="(event) in events" :key="event.id"
@@ -34,6 +78,7 @@ async function removeReservation(idToDelete: number) {
 </template>
 
 <style>
+@import url("./Programmation.css");
 h2.main {
   color: var(--text-primary-color, #1E80F1);
   font-family: "Helvetica Neue";
