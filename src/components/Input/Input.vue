@@ -6,10 +6,11 @@ withDefaults(
   }>(),
   {
     // Default values
-    // ...
     type: "text"
   },
 );
+
+const model = defineModel()
 </script>
 
 <template>
@@ -17,6 +18,7 @@ withDefaults(
         <label>{{ label }}</label>
         <input
             :type
+            v-model="model"
         />
     </div>
 </template>
