@@ -27,7 +27,7 @@ const handleLogout = () => {
 
 <template>
   <nav class="navigation" aria-label="Navigation principale">
-    <Logo :lines="logoLines" />
+    <Logo :lines="logoLines" href="/" />
 
     <div class="navigation__end">
       <Logos class="navigation__logos" :images="partnerLogos" />

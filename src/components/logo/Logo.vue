@@ -1,13 +1,25 @@
 <script setup lang="ts">
 defineProps<{
-  lines: string[];
+    lines: string[];
+    href?: string;
 }>();
 </script>
 
 <template>
-  <div class="logo">
-    <p v-for="line in lines" :key="line" class="logo__line">{{ line }}</p>
-  </div>
+    <component
+        :is="href ? 'a' : 'div'"
+        class="logo"
+        :href="href"
+        :aria-label="lines.join(' ')"
+    >
+        <span
+            v-for="(line, index) in lines"
+            :key="`${index}-${line}`"
+            class="logo__line"
+        >
+            {{ line }}
+        </span>
+    </component>
 </template>
 
 <style lang="css" scoped>
