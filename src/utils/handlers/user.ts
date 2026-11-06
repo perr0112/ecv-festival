@@ -9,6 +9,5 @@ export const formatIdentity = (user: User) => {
 }
 
 export const formatPhoneNumber = (user: User) => {
-  console.log("u", user)
   return `+${user.countryCallingCode}${user.phoneNumber}`
 }

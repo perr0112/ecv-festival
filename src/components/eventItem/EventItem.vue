@@ -25,8 +25,6 @@ onMounted(() => {
   let res: Array<TYPE_TAG> = []
 
   props.tags?.forEach((tag, index) => {
-    console.log(tag, index)
-
     res.push(
       {
         tag,

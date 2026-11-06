@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import Navigation from './components/navigation/Navigation.vue';
 import data from "./data/programmation.json";
+
+import { useAuthStore } from './stores/auth';
+
+useAuthStore();
 </script>
 
 <template>

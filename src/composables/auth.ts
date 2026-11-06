@@ -1,5 +1,5 @@
 import { computed, ref } from "vue";
-import type { AuthChangeEvent, AuthUser, Session } from "@supabase/supabase-js";
+import type { AuthUser } from "@supabase/supabase-js";
 
 import type { AuthComposable, User } from "../types";
 
@@ -26,8 +26,6 @@ const initUser = () => {
     if (currentUser) {
       user.value = currentUser;
 
-      console.log("inside initUser", profile.value, currentUser);
-
       if (profile.value?.id !== currentUser.id) {
         const userProfile = await fetchProfile(currentUser.id);
         profile.value = userProfile;
@@ -44,12 +42,6 @@ export function useAuth(): AuthComposable {
   initUser();
 
   const isAuthenticated = computed(() => !!user.value);
-
-  // const login = async (email: string, pwd: string) => {
-  //   loading.value = true
-  //   await supabase.auth.signInWithPassword({ email, password: pwd })
-  //   loading.value = false
-  // }
 
   const login = async (email: string, pwd: string) => {
     loading.value = true;

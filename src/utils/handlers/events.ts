@@ -27,7 +27,6 @@ export async function getEvents(): Promise<Event[]> {
  * -> { events, Event[], date: string } | null
  */
 export function formatEventsByDate(events: Event[]): EventsScopedByDate | Map<string, Event[]> | null {
-  console.log("e", events)
   const map = new Map<string, Event[]>()
 
   for (const event of events) {
