@@ -1,13 +1,15 @@
 <script setup lang="ts">
-withDefaults(
+const props = withDefaults(
   defineProps<{
     id?: string
+    disabled?: boolean
     fullWidth?: boolean;
     href?: string;
     type?: "button" | "submit" | "reset" | "link";
     variant?: "primary" | "secondary" | "tertiary" | "danger" | "ghost";
   }>(),
   {
+    disabled: false,
     variant: "primary",
     type: "button",
     fullWidth: false,
@@ -17,7 +19,7 @@ withDefaults(
 const emit = defineEmits(["click"])
 
 function handleClick() {
-  emit('click')
+  if (!props.disabled) emit('click')
 }
 </script>
 
@@ -27,10 +29,11 @@ function handleClick() {
     :type="type"
     :id
     class="button"
-    :class="[`button--${variant}`, { 'button--full-width': fullWidth }]"
+    :class="[`button--${variant}`, { 'button--full-width': fullWidth, 'button--disabled': disabled }]"
+    :disabled
     @click="handleClick"
   >
-    <span class="button__label"><slot /></span>
+    <span class="button__label"><slot /> {{ disabled ? 'disabled' : 'not-disabled' }}</span>
     <span v-if="$slots.icon" class="button__icon"><slot name="icon" /></span>
   </button>
 
