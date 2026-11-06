@@ -1,10 +1,11 @@
 import { computed, ref } from "vue";
-import type { AuthUser } from "@supabase/supabase-js";
+import type { AuthChangeEvent, AuthUser, Session } from "@supabase/supabase-js";
 
 import type { AuthComposable, User } from "../types";
 
-import { fetchProfile, supabase } from "../utils";
+import { fetchProfile, sleep, supabase } from "../utils";
 import { useAuthStore } from "../stores/auth";
+import { formatAuthError } from "../utils/authError";
 
 const user = ref<AuthUser | null>(null);
 const profile = ref<User | null>(null);
@@ -18,7 +19,7 @@ const initUser = () => {
   alreadyInit = true;
 
   // https://supabase.com/docs/reference/javascript/auth-onauthstatechange
-  supabase.auth.onAuthStateChange(async (event, session) => {
+  supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session: Session) => {
     console.log("event emitted", event);
 
     const currentUser: AuthUser | null = session?.user ?? null;
@@ -46,20 +47,24 @@ export function useAuth(): AuthComposable {
   const login = async (email: string, pwd: string) => {
     loading.value = true;
     try {
+      await sleep(1000);
+
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password: pwd,
       });
 
       if (error) {
-        return { success: false as const, error: error.message };
+        console.log("error", error.message, error)
+
+        return { success: false as const, error: formatAuthError(error) };
       }
 
       return { success: true as const, user: data.user };
     } catch (e) {
       return {
         success: false as const,
-        error: e,
+        error: formatAuthError(e),
       };
     } finally {
       loading.value = false;

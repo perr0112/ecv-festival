@@ -33,7 +33,7 @@ function handleClick() {
     :disabled
     @click="handleClick"
   >
-    <span class="button__label"><slot /> {{ disabled ? 'disabled' : 'not-disabled' }}</span>
+    <span class="button__label"><slot /></span>
     <span v-if="$slots.icon" class="button__icon"><slot name="icon" /></span>
   </button>
 

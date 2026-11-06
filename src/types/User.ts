@@ -16,6 +16,10 @@ export type AuthLoginResponse =
   | { success: true; user: AuthUser }
   | { success: false; error: string }
 
+export type AuthErrorKey = "invalid_credentials" | "network" | "unknown"
+
+export type AuthMessage = "Invalid login credentials" | "missing email or phone" | any
+
 export type AuthComposable = {
     user: Ref<AuthUser | null>
     profile: Ref<User | null>

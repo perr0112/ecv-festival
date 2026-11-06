@@ -1,7 +1,13 @@
 import type { Router } from "vue-router"
 
-export const redirectToUrl = (href: string, router: Router): void => {
-  router.push(href)
+export const redirectToUrl = async(
+  href: string,
+  router: Router,
+  callback?: () => void,
+): Promise<void> => {
+  await router.push(href)
+
+  callback?.()
 }
 
 export const reloadCurrentWindow = () : void => {

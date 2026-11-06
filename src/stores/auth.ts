@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 
-import type { User } from "../types/"
+import type { User } from "../types"
 
 export const useAuthStore = defineStore("user", {
   state: () => ({
