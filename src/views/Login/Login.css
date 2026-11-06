@@ -1,0 +1,17 @@
+.container-form {
+    width: max-content;
+    margin: 0 auto;
+}
+
+.form-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-600);
+    align-items: center;
+}
+
+.form__inputs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-400);
+}

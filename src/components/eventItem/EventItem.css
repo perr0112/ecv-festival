@@ -26,6 +26,7 @@
   padding: 64px;
   border-top: 1px solid var(--eventitem-text-color);
   border-bottom: 1px solid var(--eventitem-text-color);
+  border-radius: var(--radius-200) var(--radius-200) 0 0;
   border-left: 1px solid var(--eventitem-text-color);
   font-family: "Helvetica Neue", Arial, sans-serif;
   font-size: 24px;

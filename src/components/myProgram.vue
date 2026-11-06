@@ -42,9 +42,9 @@ const formattedDate = computed(() => {
         </svg>
       </div>
     </div>
-    
+
   </div>
-  
+
 </template>
 
 <style>

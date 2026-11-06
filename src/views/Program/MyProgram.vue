@@ -1,10 +1,8 @@
-
-
 <script setup lang="ts">
-import MyProgramEvent from '../components/myProgram.vue'
+import MyProgramEvent from '../../components/myProgram.vue'
 import { getEventsOfMyReservation, deleteReservation } from '../../utils/handlers/events.ts'
 import { onMounted, ref } from 'vue';
-import type { Event } from '../types/Event.ts';
+import type { Event } from '../../types/Event.ts';
 
 const events = ref<Event[]>([]);
 
@@ -50,4 +48,3 @@ html {
   background-color: var(--block-main-bg);
 }
 </style>
-
