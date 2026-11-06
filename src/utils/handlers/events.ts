@@ -52,6 +52,55 @@ export function formatEventsByDate(events: Event[]): EventsScopedByDate | Map<st
   return map
 }
 
+export async function getReservationIds() {
+  const { data, error } = await supabase
+    .from('reservations')
+    .select('idEvent')
+
+  if (error) {
+    console.error('Erreur lors de la récupération des événements de "mon programme" :', error.message)
+    throw error
+  }
+
+  return data
+}
+
+export async function getEventsOfMyReservation(): Promise<Event[]> {
+  const reservationIds = await getReservationIds()
+
+  if (!reservationIds || reservationIds.length === 0) {
+    return []
+  }
+
+  const eventIds = reservationIds.map((item) => item.idEvent)
+
+  const { data, error } = await supabase
+    .from('events')
+    .select('*')
+    .in('id', eventIds)
+
+  if (error) {
+    console.error('Erreur lors de la récupération des événements de "mon programme" :', error.message)
+    throw error
+  }
+
+  return data
+}
+
+export async function deleteReservation(reservationId: number) {
+  const { error } = await supabase
+    .from('reservations')
+    .delete()
+    .eq('id', reservationId)
+
+  if (error) {
+    console.error("Erreur lors de la suppression de l'événements :", error.message)
+    throw error
+  }
+
+  return true
+}
+
 /**
  * Format date
  * @param date
