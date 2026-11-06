@@ -19,3 +19,8 @@ export type Event = {
   maxParticipants?: number;
   subtitle?: string;
 }
+
+export type EventsScopedByDate = {
+  events: Omit<Event, "date">
+  date: string
+}

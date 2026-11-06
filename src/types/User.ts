@@ -9,16 +9,20 @@ export type User = {
 
     countryCallingCode?: string
     phoneNumber?: number
-    imageUrl?: string
+    image_url?: string
 }
 
+export type AuthLoginResponse =
+  | { success: true; user: AuthUser }
+  | { success: false; error: string }
+
 export type AuthComposable = {
-    // user: Ref<User | null>,
     user: Ref<AuthUser | null>
     profile: Ref<User | null>
-    loading: Ref<boolean>,
+    isLoading: Ref<boolean>,
     isAuthenticated: Ref<boolean>,
 
-    login: (email: string, pwd: string) => void
-    logout: (email: string, pwd: string) => void
+    // login: (email: string, pwd: string) => Promise<void>
+    login: (email: string, pwd: string) => Promise<AuthLoginResponse>
+    logout: () => void
 }
