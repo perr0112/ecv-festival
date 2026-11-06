@@ -1,3 +1,10 @@
+:root {
+    /* Variables related to primitives */
+    --input-bg-color: var(--blue-50);
+    --input-text-color: var(--blue-300);
+    --input-label-text-color: var(--text-primary-color);
+}
+
 .input-container {
     width: 100%;
 
@@ -7,11 +14,18 @@
 }
 
 label {
-
+    color: var(--input-label-text-color);
+    font-size: 12px;
 }
 
 input {
     width: 100%;
     min-width: 250px;
-    padding: .25rem;
+    padding: 8px 12px;
+    border: none;
+    font-size: 14px;
+
+    border-radius: var(--radius-100);
+    background-color: var(--input-bg-color);
+    color: var(--input-text-color);
 }

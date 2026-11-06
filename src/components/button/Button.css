@@ -11,7 +11,7 @@ a.button {
   border-radius: var(--radius-100);
   border: 1px solid transparent;
   font-family: "Helvetica Neue", Arial, sans-serif;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
   line-height: normal;
   cursor: pointer;
@@ -27,69 +27,79 @@ a.button {
   align-items: center;
 }
 
+/* Primary variant */
 .button--primary {
   background: var(--button-primary-bg-default);
   border-color: var(--button-primary-bg-default);
   color: var(--button-neutral-text-color);
 }
-.button--primary:hover {
+.button--primary:not(.button--disabled):hover {
   background: var(--button-primary-bg-hover);
   border-color: var(--button-primary-bg-hover);
 }
-.button--primary:active {
+.button--primary:not(.button--disabled):active {
   background: var(--button-primary-bg-active);
   border-color: var(--button-primary-bg-active);
 }
 
+/* Secondary variant */
 .button--secondary {
   background-color: var(--neutral-0);
   border-color: var(--button-secondary-bg-default);
   color: var(--text-primary-color);
 }
-.button--secondary:hover {
+.button--secondary:not(.button--disabled):hover {
   background: var(--button-secondary-bg-hover);
   color: var(--neutral-0);
 }
-.button--secondary:active {
+.button--secondary:not(.button--disabled):active {
   background: var(--button-secondary-bg-active);
   border-color: var(--button-secondary-bg-active);
 }
 
+/* Tertiary variant */
 .button--tertiary {
   background: var(--button-tertiary-bg-default);
   border-color: var(--button-tertiary-bg-default);
   color: var(--button-neutral-text-color);
 }
-.button--tertiary:hover {
+.button--tertiary:not(.button--disabled):hover {
   background: var(--button-tertiary-bg-hover);
   border-color: var(--button-tertiary-bg-hover);
 }
-.button--tertiary:active {
+.button--tertiary:not(.button--disabled):active {
   background: var(--button-tertiary-bg-active);
   border-color: var(--button-tertiary-bg-active);
 }
 
+/* Danger variant */
 .button--danger {
   background: var(--button-danger-bg-default);
   border-color: var(--button-danger-bg-default);
   color: var(--button-neutral-text-color);
 }
-.button--danger:hover {
+.button--danger:not(.button--disabled):hover {
   background: var(--button-danger-bg-hover);
   border-color: var(--button-danger-bg-hover);
 }
-.button--danger:active {
+.button--danger:not(.button--disabled):active {
   background: var(--button-danger-bg-active);
   border-color: var(--button-danger-bg-active);
 }
 
+/* Ghost variant */
 .button--ghost {
   background: var(--button-ghost-bg-default);
   color: var(--neutral-950);
 }
-.button--ghost:hover {
+.button--ghost:not(.button--disabled):hover {
   background: var(--button-ghost-bg-hover);
 }
-.button--ghost:active {
+.button--ghost:not(.button--disabled):active {
   background: var(--button-ghost-bg-active);
+}
+
+.button--disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
 }

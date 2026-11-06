@@ -5,6 +5,10 @@
     margin: 0 auto;
 }
 
+* {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
 .container {
     padding: 2rem;
 }
@@ -17,7 +21,7 @@
   font-family: "Helvetica Neue", Arial, sans-serif;
   font-weight: 700;
   line-height: normal;
-  color: var(--text-primary-color);  
+  color: var(--text-primary-color);
 }
 
 .hero-title {
