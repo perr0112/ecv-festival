@@ -25,7 +25,7 @@ export type EventsScopedByDate = {
   date: string
 }
 
-//    .select('id, date, place, adresse, city, conditions')
+
 
 export type MyEventPreview = Pick<
   Event, 

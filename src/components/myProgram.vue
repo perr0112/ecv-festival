@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type {Event} from '../types/Event';
+import type {MyEventPreview} from '../types/Event';
 
 const props = defineProps<{
-    event: Event;
+    event: MyEventPreview;
 }>()
 
 const emit = defineEmits<{
@@ -33,7 +33,7 @@ const formattedDate = computed(() => {
 <template>
   <div class="event-item-my-program">
     <div class="event-item-my-program-part date">{{formattedDate}}</div>
-    <div class="event-item-my-program-part">{{event.place}}, {{event.address}} {{event.city}}</div>
+    <div class="event-item-my-program-part">{{event.place}}, {{event.adresse}} {{event.city}}</div>
     <div class="event-item-my-program-part" style="border-right: 1px solid var(--eventItem-text-color, #1E80F1);">{{event.conditions}}
       <div @click="handleDelete(event.id)" class="close">
         <svg xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 53 53" fill="none">

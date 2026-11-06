@@ -2,11 +2,11 @@
 import MyProgramEvent from '../../components/myProgram.vue'
 import { getEventsOfMyReservation, deleteReservation } from '../../utils/handlers/events.ts'
 import { onMounted, ref } from 'vue';
-import type { Event } from '../../types/Event.ts';
+import type { MyEventPreview } from '../../types/Event.ts';
 
-import data from "../data/my-programmation.json";
+import data from "../../data/details-my-programmation.json";
 
-const events = ref<Event[]>([]);
+const events = ref<MyEventPreview[]>([]);
 
 onMounted(async () => {
   events.value = await getEventsOfMyReservation();
@@ -53,7 +53,7 @@ async function removeReservation(idToDelete: number) {
             :key="event.id"
             :day="event.date.slice(8, 10)"
             :month="new Date(event.date).toLocaleDateString('fr-FR', { month: 'long' })"
-            :locations="`${event.place}, ${event.address}`"
+            :locations="`${event.place}, ${event.adresse}`"
           />
         </section>
 

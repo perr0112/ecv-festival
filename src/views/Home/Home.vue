@@ -26,9 +26,9 @@ onMounted(async () => {
       </div>
       <div class="column-spread4">
         <img src="../../public/home/tree_and_arm.png">
-        <h1>HUMAIN</h1>
-        <h1>VÉGÉTAUX</h1>
-        <h1>UN DESTIN COMMUN ?</h1>
+        <h1 class="top text-center">HUMAIN</h1>
+        <h1 class="low text-center">VÉGÉTAUX</h1>
+        <h2 class="text-center">UN DESTIN COMMUN ?</h2>
       </div>
       <div class="column-spread4">
         <div>
@@ -74,6 +74,31 @@ onMounted(async () => {
 @import url("../styles/components-tokens-light.css");
 @import url("./Programmation.css");
 
+h1.top {
+  color: var(--text-primary-color);
+  margin-bottom: -60px;
+  position: relative;
+  z-index: 2;
+}
+
+h1.low {
+  color: var(--text-secondary-color);
+}
+
+h1 {
+  font-family: inter, Helvetica, Arial, sans-serif;
+  font-size: 96px;
+}
+
+h1, h2 {
+  font-family: inter, Helvetica, Arial, sans-serif;
+  font-weight: bold;
+}
+
+h2 {
+  color: var(--text-primary-color);
+  font-size: 48px;
+}
 
 .huge-header {
   padding: 100px 0 0 0;
