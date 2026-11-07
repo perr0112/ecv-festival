@@ -71,8 +71,8 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-@import url("../styles/components-tokens-light.css");
-@import url("./Programmation.css");
+@import url("../../styles/components-tokens-light.css");
+@import url("../Programmation/Programmation.css");
 
 h1.top {
   color: var(--text-primary-color);

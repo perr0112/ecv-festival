@@ -78,7 +78,7 @@ async function removeReservation(idToDelete: number) {
 </template>
 
 <style>
-@import url("./Programmation.css");
+@import url("../Programmation/Programmation.css");
 h2.main {
   color: var(--text-primary-color, #1E80F1);
   font-family: "Helvetica Neue";
