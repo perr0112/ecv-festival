@@ -1,20 +1,19 @@
 <script setup lang="ts">
 defineProps<{
-  city: string;
-  venue: string;
+  cities: string[];
 }>();
 </script>
 
 <template>
   <div class="event-location-highlight">
-    <p class="event-location-highlight__city">{{ city }}</p>
+    <p class="event-location-highlight__city">{{ cities.join(" · ") }}</p>
     <div class="event-location-highlight__venue">
       <img
         src="/programmation/icons/pin-icon.svg"
         alt=""
         class="event-location-highlight__pin"
       />
-      <p>{{ venue }}</p>
+      <p>Détails ci-dessous</p>
     </div>
   </div>
 </template>

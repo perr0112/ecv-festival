@@ -1,6 +1,9 @@
 .app-container {
     position: relative;
+    display: flex;
+    flex-direction: column;
     width: 100%;
+    min-height: 100dvh;
     /* max-width: 1728px; */
     margin: 0 auto;
 }
@@ -30,4 +33,10 @@
 
 .low-title {
   font-size: 24px;
+}
+
+@media screen and (max-width: 750px) {
+  .container {
+    padding: 1rem;
+  }
 }

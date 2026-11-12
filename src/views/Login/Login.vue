@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
-import { Toaster, toast } from 'vue-sonner';
-import 'vue-sonner/style.css'
+import { computed, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { toast } from 'vue-sonner';
 
 import { useAuth } from '../../composables/auth';
 
@@ -10,60 +9,82 @@ import Input from '../../components/Input/Input.vue';
 import Button from '../../components/button/Button.vue';
 import { redirectToUrl } from '../../utils';
 
-const emailRef = ref<string>("john.doe@gmail.com")
-const passwordRef = ref<string>("test123")
+const email = ref("")
+const password = ref("")
 const errorMessage = ref<string | null>(null)
 
 const { isLoading, login } = useAuth()
+const route = useRoute()
 const router = useRouter()
 
+const canSubmit = computed(() => !!email.value.trim() && !!password.value && !isLoading.value)
+
+watch([email, password], () => {
+  errorMessage.value = null
+})
+
 const handleLogin = async () => {
+  if (!canSubmit.value) return
+
   errorMessage.value = null
 
-  const result = await login(emailRef.value, passwordRef.value)
+  const result = await login(email.value.trim(), password.value)
 
   if (!result.success) {
     errorMessage.value = result.error
-    toast.error(errorMessage.value)
     return
   }
 
-  redirectToUrl("/", router, () => toast.success("Connexion réussie"))
+  const redirect = typeof route.query.redirect === "string" ? route.query.redirect : "/"
 
+  redirectToUrl(redirect, router, () => toast.success("Connexion réussie"))
 }
 </script>
 
 <template>
-    <div class="container container-form">
+  <div class="login">
+    <form class="login__card" novalidate @submit.prevent="handleLogin">
+      <header class="login__header">
+        <h1 class="login__title" style="margin-bottom: 24px;">Connexion</h1>
+      </header>
 
-        <Toaster richColors />
+      <div class="login__fields">
+        <Input
+          v-model="email"
+          label="Adresse e-mail"
+          type="email"
+          autocomplete="email"
+          :invalid="!!errorMessage"
+        />
 
-        <div class="form-content">
-            <h3 class="title low-title">Espace connexion</h3>
+        <Input
+          v-model="password"
+          label="Mot de passe"
+          type="password"
+          autocomplete="current-password"
+          :invalid="!!errorMessage"
+        />
+      </div>
 
-            <div class="form__inputs">
-                <Input
-                    label="E-mail"
-                    v-model="emailRef"
-                />
+      <p v-if="errorMessage" class="login__error" role="alert">
+        {{ errorMessage }}
+      </p>
 
-                <Input
-                    label="Mot de passe"
-                    v-model="passwordRef"
-                />
-            </div>
+      <Button
+        type="submit"
+        variant="primary"
+        full-width
+        :disabled="!canSubmit"
+        class="login__submit"
+      >
+        {{ isLoading ? "Connexion…" : "Se connecter" }}
+      </Button>
 
-            <Button
-                type="submit"
-                variant="primary"
-                :full-width="true"
-                :disabled="isLoading"
-                @click="handleLogin"
-            >
-                {{ isLoading ? "Chargement..." : "Se connecter" }}
-            </Button>
-        </div>
-    </div>
+      <RouterLink to="/programmation" class="login__back">
+        Continuer sans se connecter
+      </RouterLink>
+    </form>
+  </div>
 </template>
 
 <style lang="css" scoped>
