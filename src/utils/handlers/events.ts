@@ -4,13 +4,18 @@
  */
 
 import type { Event, MyEventPreview, HighligtedEventPreview, EventsScopedByDate } from '../../types';
+import { formatFullDateFr, getDayFromKey, getYearFromKey, toDateKey } from '../date';
 
 import { supabase } from '../supabase';
+
+const unique = (values: (string | null | undefined)[]): string[] =>
+  [...new Set(values.filter((v): v is string => !!v?.trim()))]
 
 export async function getEvents(): Promise<Event[]> {
     const {data, error} = await supabase
         .from('events')
         .select('*')
+        .order('date', { ascending: true })
 
     if (error) {
         console.error('Erreur lors de la récupération des événements :', error.message)
@@ -24,32 +29,35 @@ export async function getEvents(): Promise<Event[]> {
  * Retrieve all events scoped by date
  * @param events
  * @returns EventsScopedByDate | null
- * -> { events, Event[], date: string } | null
  */
-export function formatEventsByDate(events: Event[]): EventsScopedByDate | Map<string, Event[]> | null {
-  const map = new Map<string, Event[]>()
+export function formatEventsByDate(events: Event[]): EventsScopedByDate[] {
+  const groups = new Map<string, Event[]>()
 
   for (const event of events) {
     const key = toDateKey(event.date)
-    const group = map.get(key)
+    const group = groups.get(key)
 
     if (group) group.push(event)
-    else map.set(key, [event])
+    else groups.set(key, [event])
   }
 
-  // events.map((event: Event) => {
-  //   const { date } = event
+  return [...groups.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([dateKey, dayEvents]) => {
+        const sorted = [...dayEvents].sort(
+          (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
+        )
 
-  //   if (map.has(date)) {
-  //     const data = map.get(date)
-
-  //     map.set(date, { ...data, ...event })
-  //   } else {
-  //     map.set(date, event)
-  //   }
-  // })
-
-  return map
+        return {
+          dateKey,
+          date: formatFullDateFr(dateKey),
+          day: getDayFromKey(dateKey),
+          year: getYearFromKey(dateKey),
+          events: sorted,
+          cities: unique(sorted.map((e) => e.city)),
+          conditions: unique(sorted.map((e) => e.conditions)),
+        }
+      })
 }
 
 export async function getReservationIds() {
@@ -88,7 +96,7 @@ export async function getEventsOfMyReservation(): Promise<MyEventPreview[]> {
 }
 
 export async function getHighlightedEvents(): Promise<HighligtedEventPreview[]> {
-    
+
   const { data, error } = await supabase
   .from('events')
   .select('id, image_url, title, subtitle, date')
@@ -115,18 +123,4 @@ export async function deleteReservation(reservationId: number) {
   }
 
   return true
-}
-
-/**
- * Format date
- * @param date
- * @returns string
- */
-function toDateKey(date: string | Date): string {
-  const d = new Date(date)
-  const y = d.getFullYear()
-  const m = String(d.getMonth() + 1).padStart(2, '0')
-  const day = String(d.getDate()).padStart(2, '0')
-
-  return `${y}-${m}-${day}`
 }

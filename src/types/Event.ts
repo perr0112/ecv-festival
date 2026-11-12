@@ -10,19 +10,24 @@ export type Event = {
   price: number;
   title: string;
 
-  category_id?: number;
-  conditions?: string;
-  description?: string;
-  duration?: string;
-  image_url?: string;
-  isHiglighted?: boolean;
-  maxParticipants?: number;
-  subtitle?: string;
+  category_id?: number | null;
+  conditions?: string | null;
+  description?: string | null;
+  duration?: string | null;
+  image_url?: string | null;
+  isHighlighted?: boolean;
+  maxParticipants?: number | null;
+  subtitle?: string | null;
 }
 
 export type EventsScopedByDate = {
-  events: Omit<Event, "date">
+  dateKey: string
   date: string
+  day: string
+  year: string
+  events: Event[]
+  cities: string[]
+  conditions: string[]
 }
 
 
