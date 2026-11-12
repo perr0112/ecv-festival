@@ -8,9 +8,8 @@ const preloadImage = (src: string): Promise<void> =>
   })
 
 /**
- * Preload (download + cache) a list of images.
- * Resolves when every image is settled, or after `timeout` ms
- * so that a slow / unreachable host never blocks the navigation.
+ * Preload (download + cache) a list of images
+ * Resolves when every image is ok or after time in ms
  */
 export async function preloadImages(
   sources: (string | null | undefined)[],
