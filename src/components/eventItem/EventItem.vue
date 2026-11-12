@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed } from 'vue';
 
 const props = withDefaults(
   defineProps<{
     day: string;
-    month: string;
+    year: string;
     locations: string[];
     tags?: string[];
     roundedBottom?: boolean;
@@ -14,27 +14,14 @@ const props = withDefaults(
   },
 );
 
-const tags = ref<Array<TYPE_TAG> | null>(null);
-
 type TYPE_TAG = {
   tag: string;
   index: number;
 }
 
-onMounted(() => {
-  let res: Array<TYPE_TAG> = []
-
-  props.tags?.forEach((tag, index) => {
-    res.push(
-      {
-        tag,
-        index,
-      }
-    )
-  })
-
-  tags.value = res
-})
+const tags = computed<TYPE_TAG[]>(() =>
+  (props.tags ?? []).map((tag, index) => ({ tag, index })),
+);
 </script>
 
 <template>
@@ -44,14 +31,14 @@ onMounted(() => {
   >
     <div class="event-item__col event-item__col--date">
       <p>{{ day }}</p>
-      <p>{{ month }}</p>
+      <p>{{ year }}</p>
     </div>
     <div class="event-item__col event-item__col--locations">
       <p v-for="location in locations" :key="location">{{ location }}</p>
     </div>
     <div v-if="tags?.length" class="event-item__col event-item__col--tags">
       <p v-for="tag in tags" :key="tag.index">
-        {{ tag.tag }} {{ tag.index === tags.length - 1 ? null : " -&nbsp;" }}
+        {{ tag.tag }} {{ tag.index === tags.length - 1 ? null : " &nbsp;" }}
       </p>
     </div>
   </div>
