@@ -272,7 +272,7 @@ watch(
                 </p>
             </div>
 
-            <div class="programmation__filters">
+            <!-- <div class="programmation__filters">
                 <Filter
                     v-model="selectedDay"
                     label="Jour du festival"
@@ -302,7 +302,7 @@ watch(
                         />
                     </template>
                 </Button>
-            </div>
+            </div> -->
 
             <TransitionGroup name="programmation-list" tag="div" class="programmation__days">
                 <section
