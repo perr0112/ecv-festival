@@ -3,7 +3,6 @@ import { onMounted, ref } from "vue";
 import { toast } from "vue-sonner";
 
 import Button from "../../components/button/Button.vue";
-import Footer from "../../components/footer/Footer.vue";
 import MyProgramEvent from "../../components/eventMyProgram/myProgram.vue";
 import { getEventsOfMyReservation, deleteReservation } from "../../utils/handlers/events.ts";
 import type { MyEventPreview } from "../../types/Event.ts";
@@ -82,8 +81,6 @@ async function removeReservation(idToDelete: number) {
       </div>
     </section>
   </main>
-
-  <Footer />
 </template>
 
 <style lang="css" scoped>

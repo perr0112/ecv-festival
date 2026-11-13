@@ -3,8 +3,8 @@ import type { AuthChangeEvent, AuthUser, Session } from "@supabase/supabase-js";
 
 import type { AuthComposable, AuthRegisterResponse, RegisterPayload, User } from "../types";
 
-import { fetchProfile, sleep, supabase, upsertProfile } from "../utils";
 import { useAuthStore } from "../stores/auth";
+import { fetchProfile, sleep, supabase, upsertProfile } from "../utils";
 import { formatAuthError, getAuthErrorMessage } from "../utils/authError";
 
 const user = ref<AuthUser | null>(null);
@@ -28,27 +28,27 @@ const initUser = () => {
 
       if (profile.value?.id !== currentUser.id) {
         setTimeout(async () => {
-          const userProfile = await fetchProfile(currentUser.id);
-          profile.value = userProfile;
+          const userProfile = await fetchProfile(currentUser.id)
+          profile.value = userProfile
 
-          useAuthStore().storeUser(profile.value);
-        }, 0);
+          useAuthStore().storeUser(profile.value)
+        }, 0)
       }
 
-      loading.value = false;
+      loading.value = false
     }
   });
 };
 
 export function useAuth(): AuthComposable {
-  initUser();
+  initUser()
 
-  const isAuthenticated = computed(() => !!user.value);
+  const isAuthenticated = computed(() => !!user.value)
 
   const login = async (email: string, pwd: string) => {
-    loading.value = true;
+    loading.value = true
     try {
-      await sleep(1000);
+      await sleep(1000)
 
       const { data, error } = await supabase.auth.signInWithPassword({
         email,

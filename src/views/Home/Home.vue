@@ -2,7 +2,6 @@
 import { onMounted, ref } from "vue";
 import Button from "../../components/button/Button.vue";
 import Card from "../../components/card/Card.vue";
-import Footer from "../../components/footer/Footer.vue";
 import { getHighlightedEvents } from "../../utils/handlers/events.ts";
 import type { HighligtedEventPreview } from "../../types/Event.ts";
 
@@ -81,6 +80,7 @@ onMounted(async () => {
           variant="highlight"
           :id="event.id.toString()"
           :image="event.image_url ?? ''"
+          random-image
           :title="event.title"
           :hour="formatHour(event.date)"
           :subtitle="event.subtitle ?? ''"
@@ -93,8 +93,6 @@ onMounted(async () => {
       </div>
     </section>
   </main>
-
-  <Footer />
 </template>
 
 <style lang="css" scoped>

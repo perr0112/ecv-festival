@@ -10,7 +10,8 @@
       { "label": "Accueil", "to": "/" },
       { "label": "Programmation", "to": "/programmation" },
       { "label": "Intervenants", "to": "/speakers" },
-      { "label": "Mon programme", "to": "/my-program" }
+      { "label": "Mon programme", "to": "/my-program" },
+      { "label": "Mon panier", "to": "/cart" }
     ]
   },
   "hero": {

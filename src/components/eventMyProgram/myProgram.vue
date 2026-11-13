@@ -26,6 +26,8 @@ const monthLabel = computed(() =>
 
 <template>
   <article class="my-event">
+    <h2 class="my-event__title">{{ event.title }}</h2>
+
     <p class="my-event__cell my-event__cell--date">
       <span>{{ dayLabel }}</span>
       <span>{{ monthLabel }}</span>
@@ -62,7 +64,7 @@ const monthLabel = computed(() =>
   position: relative;
   display: grid;
   grid-template-columns: 555fr 301fr 840fr;
-  min-height: clamp(150px, 12.5vw, 216px);
+  min-height: clamp(130px, 10vw, 180px);
   border: 1px solid var(--eventitem-text-color);
   border-radius: var(--radius-200);
   background: var(--eventitem-bg-default);
@@ -77,7 +79,7 @@ const monthLabel = computed(() =>
   padding: clamp(20px, 2vw, 36px);
   border-left: 1px solid var(--eventitem-text-color);
   font-family: "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(20px, 2.3vw, 40px);
+  font-size: clamp(16px, 1.7vw, 30px);
   font-weight: 400;
   line-height: 1.1;
   text-align: center;
@@ -85,7 +87,18 @@ const monthLabel = computed(() =>
   color: var(--eventitem-text-color);
 }
 
-.my-event__cell:first-child {
+.my-event__title {
+  grid-column: 1 / -1;
+  padding: clamp(14px, 1.2vw, 20px) clamp(20px, 2vw, 36px);
+  border-bottom: 1px solid var(--eventitem-text-color);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(18px, 1.6vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--eventitem-text-color);
+}
+
+.my-event__title + .my-event__cell {
   border-left: none;
 }
 
@@ -139,7 +152,7 @@ const monthLabel = computed(() =>
     padding-block: 20px;
   }
 
-  .my-event__cell:first-child {
+  .my-event__title + .my-event__cell {
     border-top: none;
   }
 
