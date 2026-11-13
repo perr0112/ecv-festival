@@ -1,0 +1,16 @@
+{
+  "hero": {
+    "title": "Mon programme",
+    "illustration": "/my-programmation/images/fougere.png",
+    "buttons": [
+      { "label": "Programme complet (PDF)" },
+      { "label": "Kit de médiation (PDF)" },
+      { "label": "QR Code", "icon": "qr" }
+    ]
+  },
+  "emptyState": {
+    "text": "Vous n'avez pas encore ajouté d'événement à votre programme.",
+    "action": "Voir la programmation"
+  },
+  "removeLabel": "Retirer de mon programme"
+}

@@ -1,27 +1,54 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
+<<<<<<< Updated upstream:src/views/Home.vue
 import Button from "../components/button/Button.vue";
 import Card from "../components/card/Card.vue";
 import { getHighlightedEvents} from "../../utils/handlers/events.ts";
+=======
+import Button from "../../components/button/Button.vue";
+import Card from "../../components/card/Card.vue";
+import Footer from "../../components/footer/Footer.vue";
+import { getHighlightedEvents } from "../../utils/handlers/events.ts";
+import type { HighligtedEventPreview } from "../../types/Event.ts";
+
+const HIGHLIGHTS_COUNT = 3;
+>>>>>>> Stashed changes:src/views/Home/Home.vue
 
 import type { Event } from '../types/Event.ts';
 
 const events = ref<Event[]>([]);
 
-onMounted(async () => {
-  events.value = await getHighlightedEvents();
-})
+const formatHour = (date?: string) =>
+  date
+    ? new Date(date).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+    : "";
 
+onMounted(async () => {
+  try {
+    events.value = (await getHighlightedEvents()).slice(0, HIGHLIGHTS_COUNT);
+  } catch {
+    events.value = [];
+  }
+});
 </script>
 
 <template>
-  <header>
-  </header>
-  <main>
-    <div class="container huge-header">
-      <div class="column-spread2">
-        <img class="huge-top-space rotate-left" src="../../public/home/mushrooms.png">
+  <main class="home">
+    <section class="home-hero" aria-labelledby="home-title">
+      <img class="home-hero__img home-hero__tree" src="/home/tree_and_arm.png" alt="" />
+      <img class="home-hero__img home-hero__branch" src="/home/little_flower.png" alt="" />
+      <img class="home-hero__img home-hero__mushrooms" src="/home/mushrooms.png" alt="" />
+      <img class="home-hero__img home-hero__fern" src="/programmation/images/hero-illustration.png" alt="" />
+      <img class="home-hero__img home-hero__flower" src="/home/big_flower.png" alt="" />
+
+      <div class="home-hero__heading">
+        <h1 id="home-title" class="home-hero__title">
+          <span class="home-hero__word home-hero__word--top">HUMAIN</span>
+          <span class="home-hero__word home-hero__word--low">VÉGÉTAUX</span>
+        </h1>
+        <p class="home-hero__subtitle">UN DESTIN COMMUN ?</p>
       </div>
+<<<<<<< Updated upstream:src/views/Home.vue
       <div class="column-spread2 relative">
         <img class="width-100 bottom" src="../../public/programmation/images/hero-illustration.png">
       </div>
@@ -34,43 +61,67 @@ onMounted(async () => {
       <div class="column-spread4">
         <div>
           <img class="top-space center" src="../../public/home/little_flower.png">
+=======
+    </section>
+
+    <section class="home-infos" aria-label="Informations pratiques">
+      <p class="home-infos__cell home-infos__cell--date">15→19 SEPT. 2026</p>
+      <p class="home-infos__cell">AIX-EN-PROVENCE, ARLES, AUBAGNE &amp; MARSEILLE</p>
+      <p class="home-infos__cell">GRATUIT</p>
+    </section>
+
+    <section class="home-edition" aria-labelledby="home-edition-title">
+      <img class="home-edition__fern" src="/my-programmation/images/fougere.png" alt="" />
+
+      <img
+        class="home-edition__photo"
+        src="/home/people_at_event.png"
+        alt="Visiteurs réunis autour d'une démonstration lors d'une précédente édition du festival"
+      />
+
+      <div class="home-edition__block">
+        <div class="home-edition__heading">
+          <p class="home-edition__edition">7ème édition</p>
+          <h2 id="home-edition-title" class="home-edition__title">Le Festival 2026</h2>
         </div>
-        <img class="width-100" src="../../public/home/big_flower.png">
+        <div class="home-edition__bottom">
+          <p class="home-edition__text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae facilisis tellus.
+          </p>
+          <Button class="home__cta">En savoir +</Button>
+>>>>>>> Stashed changes:src/views/Home/Home.vue
+        </div>
       </div>
-    </div>
-    <div class="event-item-my-program">
-      <div class="event-item-my-program-part date">15 -> 19 SEPT. 2026</div>
-      <div class="event-item-my-program-part">AIX-EN-PROVENCE, ARLES, AUBAGNE & MARSEILLE</div>
-      <div class="event-item-my-program-part">GRATUIT</div>
-    </div>
-    <div class="center-main-image">
-      <img src="./../../public/home/people_at_event.png">
-    </div>
-    <div>
-      <div class="right block-secondary">
-        <p>7ème édition</p>
-        <p>Le Festival 2026</p>
-        <p class="inline base-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae facilisis tellus.</p>
-        <Button>En savoir +</Button>
-      </div>
-    </div>
-    <div class="hightlighted">
-      <p class="text-center">TEMPS FORTS</p>
-      <div class="programmation__cards">
+    </section>
+
+    <!-- Temps forts -->
+    <section class="home-highlights" aria-labelledby="home-highlights-title">
+      <h2 id="home-highlights-title" class="home-highlights__title">TEMPS FORTS</h2>
+
+      <div v-if="events.length" class="home-highlights__cards">
         <Card
-          v-for="card in events"
-          :key="card.id"
-          :id="card.id.toString()"
-          :image="card.image_url ?? ''"
-          :title="card.title"
-          :hour="card.date ? new Date(card.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : ''"
-          :subtitle="card.subtitle ?? ''"
+          v-for="event in events"
+          :key="event.id"
+          variant="highlight"
+          :id="event.id.toString()"
+          :image="event.image_url ?? ''"
+          :title="event.title"
+          :hour="formatHour(event.date)"
+          :subtitle="event.subtitle ?? ''"
         />
       </div>
-    </div>
+      <p v-else class="home-highlights__empty">Les temps forts seront bientôt annoncés.</p>
+
+      <div class="home-highlights__action">
+        <Button type="link" href="/programmation" class="home__cta">Voir le programme</Button>
+      </div>
+    </section>
   </main>
+
+  <Footer />
 </template>
 
+<<<<<<< Updated upstream:src/views/Home.vue
 <style scoped>
 @import url("../styles/components-tokens-light.css");
 @import url("./Programmation.css");
@@ -224,4 +275,8 @@ main button {
 }
 
 
+=======
+<style lang="css" scoped>
+@import url("./Home.css");
+>>>>>>> Stashed changes:src/views/Home/Home.vue
 </style>
