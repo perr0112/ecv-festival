@@ -21,18 +21,25 @@ export function useSidePanel(queryKey: string) {
     close()
   }
 
-  const handleClosed = () => {
-    if (pendingRoute) {
-      const to = pendingRoute
-      pendingRoute = null
-      router.push(to)
-      return
-    }
+  const navigateToPendingRoute = () => {
+    const to = pendingRoute
+    pendingRoute = null
 
-    if (route.query[queryKey]) {
-      const { [queryKey]: _removed, ...query } = route.query
-      router.replace({ query })
-    }
+    if (to) router.push(to)
+  }
+
+  const removeQueryKey = () => {
+    if (!route.query[queryKey]) return
+
+    const query = { ...route.query }
+    delete query[queryKey]
+
+    router.replace({ query })
+  }
+
+  const handleClosed = () => {
+    if (pendingRoute) navigateToPendingRoute()
+    else removeQueryKey()
   }
 
   return { isOpen, open, close, closeThenNavigate, handleClosed }

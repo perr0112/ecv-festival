@@ -6,6 +6,7 @@ import { useFestivalStore } from './stores/festival'
 import { useLoaderStore } from './stores/loader'
 import { supabase } from './utils'
 
+import CartView from './views/Cart/Cart.vue'
 import HomeView from './views/Home/Home.vue'
 import LoginView from './views/Login/Login.vue'
 import MyProgramView from './views/Program/MyProgram.vue'
@@ -31,7 +32,21 @@ const routes = [
   {
     path: '/my-program',
     name: 'my-program',
-    component: MyProgramView
+    component: MyProgramView,
+
+    meta: {
+      requiresAuth: true,
+    }
+  },
+  {
+    path: '/cart',
+    name: 'cart',
+    component: CartView,
+
+    meta: {
+      requiresAuth: true,
+      preload: preloadFestival,
+    }
   },
   {
     path: '/programmation',

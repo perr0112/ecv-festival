@@ -34,7 +34,7 @@ export type EventsScopedByDate = {
 
 export type MyEventPreview = Pick<
   Event, 
-  'id' | 'subtitle' | 'image_url' | 'date' | 'place' | 'adresse' | 'city' | 'conditions'
+  'id' | 'title' | 'subtitle' | 'image_url' | 'date' | 'place' | 'adresse' | 'city' | 'conditions'
 >
 
 export type HighligtedEventPreview = Pick<

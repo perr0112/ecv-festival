@@ -60,10 +60,19 @@ export function formatEventsByDate(events: Event[]): EventsScopedByDate[] {
       })
 }
 
+const getCurrentUserId = async (): Promise<string | null> => {
+  const { data } = await supabase.auth.getSession()
+  return data.session?.user.id ?? null
+}
+
 export async function getReservationIds() {
+  const userId = await getCurrentUserId()
+  if (!userId) return []
+
   const { data, error } = await supabase
     .from('reservations')
     .select('idEvent')
+    .eq('idUser', userId)
 
   if (error) {
     console.error('Erreur lors de la récupération des événements de "mon programme" :', error.message)
@@ -84,7 +93,7 @@ export async function getEventsOfMyReservation(): Promise<MyEventPreview[]> {
 
   const { data, error } = await supabase
     .from('events')
-    .select('id, date, place, adresse, city, conditions')
+    .select('id, title, date, place, adresse, city, conditions')
     .in('id', eventIds)
 
   if (error) {
@@ -111,14 +120,44 @@ export async function getHighlightedEvents(): Promise<HighligtedEventPreview[]> 
 
 }
 
-export async function deleteReservation(reservationId: number) {
+export async function deleteReservation(eventId: number) {
+  const userId = await getCurrentUserId()
+  if (!userId) throw new Error("Utilisateur non connecté")
+
   const { error } = await supabase
     .from('reservations')
     .delete()
-    .eq('id', reservationId)
+    .eq('idEvent', eventId)
+    .eq('idUser', userId)
 
   if (error) {
     console.error("Erreur lors de la suppression de l'événements :", error.message)
+    throw error
+  }
+
+  return true
+}
+
+/**
+ * Valide le panier - et ajout d'une ligne pour chaque événement
+ */
+export async function createReservations(items: { eventId: number; nbTicket: number }[]) {
+  const userId = await getCurrentUserId()
+  if (!userId) throw new Error("Utilisateur non connecté")
+
+  const { error } = await supabase
+    .from('reservations')
+    .insert(
+      items.map((item) => ({
+        idEvent: item.eventId,
+        idUser: userId,
+        nbTicket: item.nbTicket,
+        dateReservation: new Date().toISOString(),
+      })),
+    )
+
+  if (error) {
+    console.error('Erreur lors de la réservation :', error.message)
     throw error
   }
 

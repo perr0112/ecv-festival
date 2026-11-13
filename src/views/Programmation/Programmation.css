@@ -106,7 +106,7 @@
 .programmation__days {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 72px;
 }
 
 .programmation__empty {
@@ -246,6 +246,14 @@
   background: var(--img-placeholder);
 }
 
+.event-details__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .event-details__price {
   font-size: 16px;
   color: var(--neutral-950);
@@ -357,5 +365,29 @@
   .programmation__cards .card :deep(.card__panel) {
     width: calc(100% - 24px);
     max-width: 256px;
+  }
+}
+
+/* ============================ */
+
+.programmation__summary-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.programmation__featured + .programmation__featured {
+  padding-top: 72px;
+  border-top: 2px solid var(--text-primary-color);
+}
+
+@media screen and (max-width: 750px) {
+  .programmation__days {
+    gap: 40px;
+  }
+
+  .programmation__featured + .programmation__featured {
+    padding-top: 40px;
   }
 }

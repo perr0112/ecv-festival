@@ -2,35 +2,34 @@
 /* ============================ */
 // #region Imports
 import { computed, ref, watch } from "vue";
-import { useRoute, useRouter, type LocationQueryRaw } from "vue-router";
+import { useRoute } from "vue-router";
 
 import Button from "../../components/button/Button.vue";
 import EventItem from "../../components/eventItem/EventItem.vue";
 import EventLocationHighlight from "../../components/eventLocationHighlight/EventLocationHighlight.vue";
-import Filter from "../../components/filter/Filter.vue";
 import Card from "../../components/card/Card.vue";
 import SidePanel from "../../components/SidePanel/SidePanel.vue";
 
 import { useSidePanel } from "../../composables/sidePanel";
+import { useCartStore } from "../../stores/cart";
 import { useFestivalStore } from "../../stores/festival";
 import {
   formatDuration,
   getRandomEventImage,
-  formatEventsByDate,
   formatFullDateFr,
   formatHour,
   formatPrice,
   formatSpeakerFullName,
   toDateKey,
 } from "../../utils";
-import type { Event, FilterOption } from "../../types";
+import type { Event } from "../../types";
 // #endregion
 /* ============================ */
 
 const festival = useFestivalStore();
+const cart = useCartStore();
 
 const route = useRoute();
-const router = useRouter();
 
 const selectedEvent = ref<Event | null>(null);
 const {
@@ -50,68 +49,10 @@ const openEvent = (event: Event) => {
   openPanel();
 };
 
-/* ============================ */
-// #region Filtres
-
-const updateQuery = (patch: LocationQueryRaw) =>
-  router.replace({ query: { ...route.query, ...patch } });
-
-const selectedDay = computed<string | null>({
-  get: () => (typeof route.query.jour === "string" ? route.query.jour : null),
-  set: (value) => updateQuery({ jour: value ?? undefined }),
-});
-
-const selectedCategory = computed<number | null>({
-  get: () => {
-    const value = Number(route.query.theme);
-    return Number.isInteger(value) && value > 0 ? value : null;
-  },
-  set: (value) => updateQuery({ theme: value === null ? undefined : String(value) }),
-});
-
-const hasActiveFilters = computed(() => selectedDay.value !== null || selectedCategory.value !== null);
-
-const resetFilters = () => updateQuery({ jour: undefined, theme: undefined });
-
-const matchesDay = (event: Event, day: string | null) => !day || toDateKey(event.date) === day;
-const matchesCategory = (event: Event, categoryId: number | null) =>
-  !categoryId || event.category_id === categoryId;
-
-const filteredEvents = computed(() =>
-  festival.events.filter(
-    (event) => matchesDay(event, selectedDay.value) && matchesCategory(event, selectedCategory.value),
-  ),
-);
-
-const filteredEventsByDate = computed(() => formatEventsByDate(filteredEvents.value));
-
-const dayOptions = computed<FilterOption<string>[]>(() =>
-  festival.eventsByDate.map((day) => ({
-    value: day.dateKey,
-    label: `${day.date} ${day.year}`,
-    count: day.events.filter((event) => matchesCategory(event, selectedCategory.value)).length,
-  })),
-);
-
-const categoryOptions = computed<FilterOption<number>[]>(() =>
-  festival.categories
-    .filter((category) => festival.events.some((event) => event.category_id === category.id))
-    .map((category) => ({
-      value: category.id,
-      label: category.name,
-      count: festival.events.filter(
-        (event) => event.category_id === category.id && matchesDay(event, selectedDay.value),
-      ).length,
-    })),
-);
-
 const resultsLabel = computed(() => {
-  const count = filteredEvents.value.length;
+  const count = festival.events.length;
   return `${count} événement${count > 1 ? "s" : ""}`;
 });
-
-// #endregion
-/* ============================ */
 
 watch(
   () => route.query.event,
@@ -211,9 +152,22 @@ watch(
             </template>
 
             <template #footer>
-                <p v-if="selectedEvent" class="event-details__price">
-                    Tarif : <strong>{{ formatPrice(selectedEvent.price) }}</strong>
-                </p>
+                <div v-if="selectedEvent" class="event-details__footer">
+                    <p class="event-details__price">
+                        Tarif : <strong>{{ formatPrice(selectedEvent.price) }}</strong>
+                    </p>
+
+                    <Button
+                        v-if="cart.has(selectedEvent.id)"
+                        variant="secondary"
+                        @click="closeThenNavigate({ name: 'cart' })"
+                    >
+                        Voir le panier
+                    </Button>
+                    <Button v-else @click="cart.add(selectedEvent.id)">
+                        Ajouter au panier
+                    </Button>
+                </div>
             </template>
         </SidePanel>
         <!-- ///////// -->
@@ -242,14 +196,19 @@ watch(
             </section>
 
             <section class="programmation__summary">
-                <EventItem
+                <RouterLink
                     v-for="day in festival.eventsByDate"
                     :key="day.dateKey"
-                    :day="day.date.toUpperCase()"
-                    :year="day.year"
-                    :locations="day.cities"
-                    :rounded-bottom="true"
-                />
+                    :to="{ query: route.query, hash: `#jour-${day.dateKey}` }"
+                    class="programmation__summary-link"
+                >
+                    <EventItem
+                        :day="day.date.toUpperCase()"
+                        :year="day.year"
+                        :locations="day.cities"
+                        :rounded-bottom="true"
+                    />
+                </RouterLink>
             </section>
 
             <p class="programmation__details-link">
@@ -272,42 +231,11 @@ watch(
                 </p>
             </div>
 
-            <!-- <div class="programmation__filters">
-                <Filter
-                    v-model="selectedDay"
-                    label="Jour du festival"
-                    placeholder="Choisissez un jour"
-                    all-label="Tous les jours"
-                    :options="dayOptions"
-                />
-
-                <Filter
-                    v-model="selectedCategory"
-                    label="Thème abordé"
-                    placeholder="Choisissez un thème"
-                    all-label="Tous les thèmes"
-                    :options="categoryOptions"
-                />
-
-                <Button
-                    variant="danger"
-                    :disabled="!hasActiveFilters"
-                    @click="resetFilters"
-                >
-                    Nettoyer tous les filtres
-                    <template #icon>
-                        <img
-                            src="/programmation/icons/clear-filters-icon.svg"
-                            alt=""
-                        />
-                    </template>
-                </Button>
-            </div> -->
-
             <TransitionGroup name="programmation-list" tag="div" class="programmation__days">
                 <section
-                    v-for="day in filteredEventsByDate"
+                    v-for="day in festival.eventsByDate"
                     :key="day.dateKey"
+                    :id="`jour-${day.dateKey}`"
                     class="programmation__featured"
                 >
                     <EventItem
@@ -335,15 +263,6 @@ watch(
                     </TransitionGroup>
                 </section>
             </TransitionGroup>
-
-            <div v-if="!filteredEventsByDate.length" class="programmation__empty">
-                <p>Aucun événement ne correspond à ces filtres.</p>
-
-                <Button variant="secondary" @click="resetFilters">
-                    Voir tous les événements
-                </Button>
-            </div>
-
         </section>
     </div>
 </template>

@@ -7,10 +7,6 @@ const preloadImage = (src: string): Promise<void> =>
     img.src = src
   })
 
-/**
- * Preload (download + cache) a list of images
- * Resolves when every image is ok or after time in ms
- */
 export async function preloadImages(
   sources: (string | null | undefined)[],
   timeout = 4000,
