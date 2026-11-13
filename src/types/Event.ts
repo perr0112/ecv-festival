@@ -1,7 +1,7 @@
 // Définir le contrat/interface pour les évenements
 
 export type Event = {
-  address: string;
+  adresse: string;
   city: string;
   created_at: string;
   date: string;
@@ -24,3 +24,15 @@ export type EventsScopedByDate = {
   events: Omit<Event, "date">
   date: string
 }
+
+
+
+export type MyEventPreview = Pick<
+  Event, 
+  'id' | 'subtitle' | 'image_url' | 'date' | 'place' | 'adresse' | 'city' | 'conditions'
+>
+
+export type HighligtedEventPreview = Pick<
+  Event, 
+  'id' | 'title' | 'subtitle' | 'image_url' | 'date' | 'conditions'
+>

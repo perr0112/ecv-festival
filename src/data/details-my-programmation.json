@@ -1,0 +1,16 @@
+{
+  "hero": {
+    "title": "Détails de",
+    "illustration": "/programmation/images/hero-illustration.png",
+    "buttons": [
+      { "label": "Programme complet (PDF)" },
+      { "label": "Kit de médiation (PDF)" },
+      { "label": "QR code (PDF)" }
+    ]
+  },
+  
+  "detailsLink": {
+    "line1": "Voir en détails",
+    "line2": "les programmes"
+  }
+}
