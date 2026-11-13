@@ -128,3 +128,34 @@
   line-height: normal;
   color: var(--neutral-950);
 }
+
+.card__placeholder {            /* fond gris quand il n'y a pas d'image */
+  position: absolute;
+  inset: 0;
+  background: var(--img-placeholder);
+}
+
+.card--highlight {              /* variante Temps forts : carte carrée */
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.card--highlight .card__panel {  /* panneau marron à droite */
+  left: auto;
+  right: 12px;
+  min-height: 49%;
+  justify-content: space-between;
+  background: var(--highlightcard-bg-color);
+}
+
+.card--highlight .card__title,
+.card--highlight .card__hour,
+.card--highlight .card__subtitle,
+.card--highlight .card__bookmark {
+  color: var(--highlightcard-text-color);   /* texte blanc */
+}
+
+.card--highlight .card__panel:before {
+  background-color: var(--highlightcard-text-color);
+}
