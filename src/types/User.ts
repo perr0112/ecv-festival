@@ -7,8 +7,8 @@ export type User = {
     lastname: string
     email: string
 
-    countryCallingCode?: string
-    phoneNumber?: number
+    countryCallingCode?: string | null
+    phoneNumber?: number | null
     image_url?: string
 }
 
@@ -16,7 +16,26 @@ export type AuthLoginResponse =
   | { success: true; user: AuthUser }
   | { success: false; error: string }
 
-export type AuthErrorKey = "invalid_credentials" | "network" | "unknown"
+export type RegisterPayload = {
+  firstname: string
+  lastname: string
+  email: string
+  password: string
+}
+
+export type AuthRegisterResponse =
+  | { success: true; needsConfirmation: true }
+  | { success: true; needsConfirmation: false; user: AuthUser }
+  | { success: false; error: string }
+
+export type AuthErrorKey =
+  | "invalid_credentials"
+  | "user_already_exists"
+  | "weak_password"
+  | "invalid_email"
+  | "rate_limit"
+  | "network"
+  | "unknown"
 
 export type AuthMessage = "Invalid login credentials" | "missing email or phone" | any
 
@@ -28,5 +47,6 @@ export type AuthComposable = {
 
     // login: (email: string, pwd: string) => Promise<void>
     login: (email: string, pwd: string) => Promise<AuthLoginResponse>
+    register: (payload: RegisterPayload) => Promise<AuthRegisterResponse>
     logout: () => void
 }

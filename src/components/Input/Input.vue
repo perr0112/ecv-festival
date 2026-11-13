@@ -4,13 +4,15 @@ import { computed, ref, useId } from "vue";
 const props = withDefaults(
   defineProps<{
     label: string
-    type?: "text" | "email" | "password"
+    type?: "text" | "email" | "password" | "tel"
     autocomplete?: string
     invalid?: boolean
+    disabled?: boolean
   }>(),
   {
     type: "text",
     invalid: false,
+    disabled: false,
   },
 );
 
@@ -37,6 +39,8 @@ const inputType = computed(() =>
       v-model="model"
       :type="inputType"
       :autocomplete
+      :disabled
+      :inputmode="type === 'tel' ? 'tel' : undefined"
       :aria-invalid="invalid || undefined"
       placeholder=" "
       class="input__field"
