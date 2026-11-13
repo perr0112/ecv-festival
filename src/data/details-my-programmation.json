@@ -1,16 +1,16 @@
 {
   "hero": {
-    "title": "Détails de",
-    "illustration": "/programmation/images/hero-illustration.png",
+    "title": "Mon programme",
+    "illustration": "/my-programmation/images/fougere.png",
     "buttons": [
       { "label": "Programme complet (PDF)" },
       { "label": "Kit de médiation (PDF)" },
-      { "label": "QR code (PDF)" }
+      { "label": "QR Code", "icon": "qr" }
     ]
   },
-  
-  "detailsLink": {
-    "line1": "Voir en détails",
-    "line2": "les programmes"
-  }
+  "emptyState": {
+    "text": "Vous n'avez pas encore ajouté d'événement à votre programme.",
+    "action": "Voir la programmation"
+  },
+  "removeLabel": "Retirer de mon programme"
 }
