@@ -1,13 +1,155 @@
-.profile-avatar {
-    position: relative;
-    width: 40px;
-    aspect-ratio: 1;
-    border-radius: 9999px;
-    overflow: hidden;
+.profile {
+  flex: 1;
+  padding: var(--spacing-1000) var(--spacing-400);
+  background: #f5f5f7;
 }
 
-.profile-avatar img {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
+.profile__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-800);
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.profile__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-400);
+}
+
+.profile__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--blue-100);
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--text-primary-color);
+}
+
+.profile__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile__name {
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -.02em;
+  color: var(--neutral-950);
+}
+
+.profile__email {
+  font-size: 15px;
+  color: #6e6e73;
+}
+
+.profile__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--neutral-0);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 8px 32px rgb(0 0 0 / 6%);
+}
+
+.profile__title {
+  margin-bottom: var(--spacing-200);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--neutral-950);
+}
+
+.profile__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.profile__phone {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 12px;
+}
+
+.profile__select {
+  position: relative;
+}
+
+.profile__select-label {
+  position: absolute;
+  top: 9px;
+  left: 17px;
+  font-size: 12px;
+  color: #86868b;
+  pointer-events: none;
+}
+
+.profile__select select {
+  width: 100%;
+  height: 56px;
+  padding: 22px 36px 6px 16px;
+  border: 1px solid #d2d2d7;
+  border-radius: 12px;
+  background: var(--neutral-0) url("/programmation/icons/chevron-icon.svg") no-repeat right 12px center / 20px;
+  font-size: 17px;
+  color: var(--neutral-950);
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.profile__select select:focus {
+  border-color: var(--text-primary-color);
+  box-shadow: 0 0 0 4px rgb(30 128 241 / 15%);
+}
+
+.profile__error {
+  font-size: 14px;
+  color: var(--danger-600);
+}
+
+.profile__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-200);
+  margin-top: var(--spacing-400);
+}
+
+.profile__actions .button {
+  height: 44px;
+  padding-inline: 20px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+@media screen and (max-width: 520px) {
+  .profile {
+    padding-top: var(--spacing-800);
+    background: var(--neutral-0);
+  }
+
+  .profile__card {
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .profile__row,
+  .profile__phone {
+    grid-template-columns: 1fr;
+  }
+
+  .profile__actions .button {
+    flex: 1;
+  }
 }

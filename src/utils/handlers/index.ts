@@ -1,3 +1,5 @@
 export * from "./authentication"
 export * from "./events"
 export * from "./user"
+export * from "./speakers"
+export * from "./categories"

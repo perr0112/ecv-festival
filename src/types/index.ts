@@ -1,2 +1,5 @@
 export * from "./User"
 export * from "./Event"
+export * from "./Speaker"
+export * from "./Category"
+export * from "./Filter"

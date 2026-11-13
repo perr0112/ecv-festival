@@ -60,3 +60,28 @@
     flex-direction: column;
     gap: var(--spacing-200);
 }
+
+@media screen and (max-width: 750px) {
+  .navigation {
+    padding-inline: var(--spacing-200) var(--spacing-400);
+  }
+
+  .navigation__end {
+    gap: var(--spacing-400);
+  }
+
+  .navigation__logos {
+    width: 120px;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .navigation__logos {
+    display: none;
+  }
+
+  .navigation__menu {
+    left: var(--spacing-200);
+    right: var(--spacing-200);
+  }
+}
