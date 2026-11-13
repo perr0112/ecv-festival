@@ -15,6 +15,7 @@ import { useSidePanel } from "../../composables/sidePanel";
 import { useFestivalStore } from "../../stores/festival";
 import {
   formatDuration,
+  getRandomEventImage,
   formatEventsByDate,
   formatFullDateFr,
   formatHour,
@@ -138,9 +139,8 @@ watch(
             <template #content>
                 <div v-if="selectedEvent" class="event-details">
                     <img
-                        v-if="selectedEvent.image_url"
                         :key="selectedEvent.id"
-                        :src="selectedEvent.image_url"
+                        :src="getRandomEventImage(selectedEvent.id, 1200)"
                         alt=""
                         class="event-details__image"
                         @error="($event.target as HTMLImageElement).hidden = true"
@@ -326,6 +326,7 @@ watch(
                             :key="event.id"
                             :id="event.id"
                             :image="event.image_url"
+                            random-image
                             :title="event.title"
                             :hour="formatHour(event.date)"
                             :subtitle="event.subtitle ?? undefined"

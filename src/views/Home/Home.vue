@@ -81,6 +81,7 @@ onMounted(async () => {
           variant="highlight"
           :id="event.id.toString()"
           :image="event.image_url ?? ''"
+          random-image
           :title="event.title"
           :hour="formatHour(event.date)"
           :subtitle="event.subtitle ?? ''"
@@ -93,8 +94,6 @@ onMounted(async () => {
       </div>
     </section>
   </main>
-
-  <Footer />
 </template>
 
 <style lang="css" scoped>

@@ -9,6 +9,7 @@ import {
   getEventSpeakerLinks,
   getSpeakers,
   preloadImages,
+  getRandomEventImage,
 } from "../utils";
 
 export const useFestivalStore = defineStore("festival", () => {
@@ -96,7 +97,8 @@ export const useFestivalStore = defineStore("festival", () => {
     await load();
 
     imagesPending ??= preloadImages([
-      ...events.value.map((event) => event.image_url),
+      // TEMPORAIRE : images Unsplash tant que l'hébergeur est en panne
+      ...events.value.map((event) => getRandomEventImage(event.id)),
       ...speakers.value.map((speaker) => speaker.image_url),
     ]);
 

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
+
+import { getRandomEventImage } from "../../utils/image";
 
 const props = defineProps<{
   id: string | number;
@@ -7,15 +9,21 @@ const props = defineProps<{
   title: string;
   hour?: string;
   subtitle?: string;
+  // TEMPORAIRE : remplace l'image par une photo Unsplash (panne de l'hébergeur)
+  randomImage?: boolean;
 }>();
 
 const emit = defineEmits(["click"])
+
+const imageSrc = computed(() =>
+  props.randomImage ? getRandomEventImage(props.id) : props.image,
+)
 
 const isImageLoaded = ref(false)
 const hasImageError = ref(false)
 
 watch(
-  () => props.image,
+  imageSrc,
   () => {
     isImageLoaded.value = false
     hasImageError.value = false
@@ -26,8 +34,8 @@ watch(
 <template>
   <div class="card">
     <img
-      v-if="image && !hasImageError"
-      :src="image"
+      v-if="imageSrc && !hasImageError"
+      :src="imageSrc"
       alt=""
       class="card__image"
       :class="{ 'card__image--loaded': isImageLoaded }"
