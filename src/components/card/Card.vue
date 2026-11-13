@@ -1,41 +1,24 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
-
-const props = defineProps<{
-  id: string | number;
-  image?: string | null;
-  title: string;
-  hour?: string;
-  subtitle?: string;
-}>();
-
-const emit = defineEmits(["click"])
-
-const isImageLoaded = ref(false)
-const hasImageError = ref(false)
-
-watch(
-  () => props.image,
-  () => {
-    isImageLoaded.value = false
-    hasImageError.value = false
-  },
-)
+const props = withDefaults(
+  defineProps<{
+    id: string;
+    image: string;
+    title: string;
+    hour: string;
+    subtitle: string;
+    // "highlight" : panneau marron aligné à droite (Temps forts de l'accueil)
+    variant?: "default" | "highlight";
+  }>(),
+  { variant: "default" },
+);
 </script>
 
 <template>
-  <div class="card">
-    <img
-      v-if="image && !hasImageError"
-      :src="image"
-      alt=""
-      class="card__image"
-      :class="{ 'card__image--loaded': isImageLoaded }"
-      @load="isImageLoaded = true"
-      @error="hasImageError = true"
-    />
+  <div class="card" :class="`card--${variant}`">
+    <img v-if="image" :src="image" alt="" class="card__image" />
+    <div v-else class="card__placeholder" aria-hidden="true"></div>
 
-    <div class="card__panel" @click="emit('click')">
+    <div class="card__panel">
       <div class="card__row">
         <p class="card__title">{{ title }}</p>
         <span class="card__bookmark">
@@ -50,9 +33,9 @@ watch(
         </span>
       </div>
 
-      <div v-if="hour || subtitle" class="card__details">
-        <p v-if="hour" class="card__hour">{{ hour }}</p>
-        <p v-if="subtitle" class="card__subtitle">{{ subtitle }}</p>
+      <div class="card__details">
+        <p class="card__hour">{{ hour }}</p>
+        <p class="card__subtitle">{{ subtitle }}</p>
       </div>
     </div>
 
